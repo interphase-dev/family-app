@@ -318,7 +318,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   let writes = 0;
   for (const device of [page, second]) {
     await device.route(
-      /^https:\/\/api\.github\.com\/repos\/jmsett\/family-data(?:\/.*)?$/,
+      /^https:\/\/api\.github\.com\/repos\/interphase-dev\/family-data(?:\/.*)?$/,
       async (route) => {
         const request = route.request(),
           headers = { 'Access-Control-Allow-Origin': '*' };
@@ -884,7 +884,7 @@ test('invalid tokens are not remembered after reopening the app', async ({
   page,
 }) => {
   await page.route(
-    /^https:\/\/api\.github\.com\/repos\/jmsett\/family-data(?:\/.*)?$/,
+    /^https:\/\/api\.github\.com\/repos\/interphase-dev\/family-data(?:\/.*)?$/,
     (route) =>
       route.fulfill({
         status: 401,
@@ -914,7 +914,7 @@ test('background synchronization keeps navigation available while financial edit
   });
   let held = false;
   await page.route(
-    /^https:\/\/api\.github\.com\/repos\/jmsett\/family-data(?:\/.*)?$/,
+    /^https:\/\/api\.github\.com\/repos\/interphase-dev\/family-data(?:\/.*)?$/,
     async (route) => {
       const url = route.request().url();
       if (!url.includes('/contents/'))

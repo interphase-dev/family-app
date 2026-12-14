@@ -21,7 +21,7 @@ test('a fresh JSON replaces GitHub and an offline device without restoring old a
   for (const device of [page, other]) {
     await device.clock.setFixedTime(new Date('2026-11-24T12:00:00Z'));
     await device.route(
-      /^https:\/\/api\.github\.com\/repos\/jmsett\/family-data(?:\/.*)?$/,
+      /^https:\/\/api\.github\.com\/repos\/interphase-dev\/family-data(?:\/.*)?$/,
       async (route) => {
         const headers = { 'Access-Control-Allow-Origin': '*' },
           request = route.request();

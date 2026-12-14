@@ -7,7 +7,7 @@ interface LocalRecord {
   pending: boolean;
 }
 
-const API = 'https://api.github.com/repos/jmsett/family-data';
+const API = 'https://api.github.com/repos/interphase-dev/family-data';
 export interface RemoteRecord {
   draft: BudgetDraft;
   sha: string;
