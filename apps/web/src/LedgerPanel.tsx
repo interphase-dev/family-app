@@ -1,3 +1,4 @@
+import { ChoiceGroup } from './ChoiceGroup';
 import { confirmAction } from './Confirmation';
 import { Select } from './Select';
 import { useBackLayer } from './navigation';
@@ -51,18 +52,17 @@ function EntryEditor(props: Common) {
   const [type, setType] = useState('expense');
   return (
     <div className="entry-editor">
-      <label className="entry-type">
-        Type
-        <Select
-          aria-label="Entry type"
-          value={type}
-          disabled={props.disabled}
-          onChange={(event) => setType(event.target.value)}
-        >
-          <option value="expense">Expense</option>
-          <option value="debt">Debt</option>
-        </Select>
-      </label>
+      <ChoiceGroup
+        label="Entry type"
+        className="view-switch entry-type"
+        value={type}
+        disabled={props.disabled}
+        onChange={setType}
+        options={[
+          { value: 'expense', label: 'Expense' },
+          { value: 'debt', label: 'Debt' },
+        ]}
+      />
       <div hidden={type !== 'expense'}>
         <ExpenseEditor {...props} />
       </div>
@@ -338,41 +338,41 @@ function ExpenseEditor({
             className="quick-expense-setup"
             aria-label="Quick expense setup"
           >
-            <label>
-              Who paid
-              <Select
-                aria-label="Quick paid by"
-                value={quickPayer}
-                onChange={(e) => applyQuick(e.target.value as Party, quickKind)}
-              >
-                {PARTIES.map((p) => (
-                  <option key={p} value={p}>
-                    {partyName(document, p)}
-                  </option>
-                ))}
-              </Select>
-            </label>
-            <label>
-              Expense type
-              <Select
-                aria-label="Quick expense type"
-                value={quickKind}
-                onChange={(e) =>
-                  applyQuick(quickPayer, e.target.value as typeof quickKind)
-                }
-              >
-                <option value="personal" disabled={quickPayer === 'household'}>
-                  Personal
-                </option>
-                <option value="equal" disabled={quickPayer === 'household'}>
-                  50/50
-                </option>
-                <option value="full" disabled={quickPayer === 'household'}>
-                  Owed full amount
-                </option>
-                <option value="household">Paid for household</option>
-              </Select>
-            </label>
+            <ChoiceGroup
+              label="Who paid"
+              value={quickPayer}
+              onChange={(value) => applyQuick(value as Party, quickKind)}
+              options={PARTIES.map((party) => ({
+                value: party,
+                label: partyName(document, party),
+              }))}
+            />
+            <ChoiceGroup
+              label="Expense split"
+              className="split-choices"
+              value={quickKind}
+              onChange={(value) =>
+                applyQuick(quickPayer, value as typeof quickKind)
+              }
+              options={[
+                {
+                  value: 'personal',
+                  label: 'Personal',
+                  disabled: quickPayer === 'household',
+                },
+                {
+                  value: 'equal',
+                  label: '50/50',
+                  disabled: quickPayer === 'household',
+                },
+                {
+                  value: 'full',
+                  label: 'Owed full amount',
+                  disabled: quickPayer === 'household',
+                },
+                { value: 'household', label: 'Paid for household' },
+              ]}
+            />
             {quickPayer === 'household' && (
               <small>
                 Uses operating funds. Choose Custom for savings or a personal
@@ -923,6 +923,7 @@ export function LedgerPanel({
   const [editor, setEditor] = useState<Editor | null>(null);
   const [settleOpen, setSettleOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(!!tripFilter);
+  const [historyView, setHistoryView] = useState('entries');
   const panel = useRef<HTMLElement>(null);
   const historyPanel = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -958,6 +959,7 @@ export function LedgerPanel({
     setFilterTraveler('all');
     if (selectedTripLabel) {
       setHistoryOpen(true);
+      setHistoryView('entries');
       setFilterLabel(selectedTripLabel);
       setFromDate('2000-01-01');
       setToDate('2100-12-31');
@@ -1046,7 +1048,7 @@ export function LedgerPanel({
         : [],
     total = spending.reduce((sum, e) => sum + e.amountMinor, 0);
   useBackLayer(
-    editor !== null,
+    editor !== null && editor.type !== 'entry',
     () => setEditor(null),
     () => confirmAction('Discard this unfinished entry?'),
   );
@@ -1208,8 +1210,21 @@ export function LedgerPanel({
             to record expenses, debts and payments.
           </p>
         )}
-        {common && editor?.type === 'entry' && <EntryEditor {...common} />}
       </section>
+      {common && editor?.type === 'entry' && (
+        <Modal
+          title="Add entry"
+          className="entry-dialog"
+          beforeDismiss={() => confirmAction('Discard this unfinished entry?')}
+          onDismiss={() => setEditor(null)}
+        >
+          {() => (
+            <div className="entry-dialog-content">
+              <EntryEditor {...common} />
+            </div>
+          )}
+        </Modal>
+      )}
       {historyOpen && (
         <Modal
           title="Home history"
@@ -1227,6 +1242,152 @@ export function LedgerPanel({
         >
           {() => (
             <div className="home-history-content" ref={historyPanel}>
+              <ChoiceGroup
+                label="History view"
+                className="view-switch"
+                value={historyView}
+                disabled={editor !== null || historyDirty}
+                onChange={setHistoryView}
+                options={[
+                  { value: 'entries', label: 'Entries' },
+                  { value: 'spending', label: 'Spending' },
+                  { value: 'funds', label: 'Funds' },
+                ]}
+              />
+              <div hidden={historyView === 'funds'}>
+                <details className="history-filter-options">
+                  <summary>
+                    Filters
+                    {filterParty !== 'all' ||
+                    filterCategory !== 'all' ||
+                    filterTraveler !== 'all' ||
+                    filterLabel !== 'all' ||
+                    fromDate !== `${month}-01` ||
+                    toDate !==
+                      `${month}-${new Date(Date.UTC(year, index, 0)).getUTCDate()}`
+                      ? ' · active'
+                      : ''}
+                  </summary>
+                  <div className="history-filters">
+                    <div className="input-row">
+                      <label>
+                        From date
+                        <input
+                          aria-label="History from date"
+                          type="date"
+                          min="2000-01-01"
+                          max="2100-12-31"
+                          value={fromDate}
+                          onChange={(e) => setFromDate(e.target.value)}
+                        />
+                      </label>
+                      <label>
+                        To date
+                        <input
+                          aria-label="History to date"
+                          type="date"
+                          min="2000-01-01"
+                          max="2100-12-31"
+                          value={toDate}
+                          onChange={(e) => setToDate(e.target.value)}
+                        />
+                      </label>
+                    </div>
+                    <div className="input-row">
+                      <label>
+                        Person / household
+                        <Select
+                          aria-label="History party"
+                          value={filterParty}
+                          onChange={(e) => setFilterParty(e.target.value)}
+                        >
+                          <option value="all">Everyone</option>
+                          {PARTIES.map((p) => (
+                            <option key={p} value={p}>
+                              {partyName(document, p)}
+                            </option>
+                          ))}
+                        </Select>
+                      </label>
+                      <label>
+                        Category
+                        <Select
+                          aria-label="History category"
+                          value={filterCategory}
+                          onChange={(e) => setFilterCategory(e.target.value)}
+                        >
+                          <option value="all">All categories</option>
+                          {categories.map((c) => (
+                            <option key={c} value={c}>
+                              {c}
+                            </option>
+                          ))}
+                        </Select>
+                      </label>
+                    </div>
+                    <label>
+                      Label / trip
+                      <Select
+                        aria-label="History label"
+                        value={filterLabel}
+                        onChange={(e) => setFilterLabel(e.target.value)}
+                      >
+                        <option value="all">All labels</option>
+                        {labelOptions.map((label) => (
+                          <option key={label} value={label}>
+                            {document.trips.find((t) => t.label === label)
+                              ?.name ?? label}
+                          </option>
+                        ))}
+                      </Select>
+                    </label>
+                    <label>
+                      Who traveled
+                      <Select
+                        aria-label="History traveler"
+                        value={filterTraveler}
+                        onChange={(event) =>
+                          setFilterTraveler(event.target.value)
+                        }
+                      >
+                        <option value="all">All travelers</option>
+                        {document.memberNames.map((name, index) => (
+                          <option key={index} value={index}>
+                            {name}
+                          </option>
+                        ))}
+                      </Select>
+                    </label>
+                    <p className="muted">
+                      Dates, category, labels and Who traveled also filter
+                      spending. Who traveled uses each trip’s traveler list,
+                      independently of the payer. Person / household filters
+                      history involvement only; choose spending responsibility
+                      below. Outstanding balances stay unchanged.
+                    </p>
+                  </div>
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setFromDate(`${month}-01`);
+                      setToDate(
+                        `${month}-${new Date(Date.UTC(year, index, 0)).getUTCDate()}`,
+                      );
+                      setFilterParty('all');
+                      setFilterCategory('all');
+                      setFilterLabel('all');
+                      setFilterTraveler('all');
+                    }}
+                  >
+                    Reset filters
+                  </button>
+                </details>
+              </div>
+              {historyView !== 'funds' && fromDate > toDate && (
+                <p className="validation" role="alert">
+                  From date must not follow To date.
+                </p>
+              )}
               {common && editor?.type === 'expense' && (
                 <ExpenseEditor
                   key={editor.original?.id ?? 'new'}
@@ -1239,362 +1400,223 @@ export function LedgerPanel({
               )}
               <section
                 className="panel ledger-history"
+                hidden={historyView !== 'entries'}
                 aria-label="Expenses, debts and payment history"
               >
-                <details className="standalone-details" open={!!tripFilter}>
-                  <summary>
-                    Expenses, debts &amp; payment history (
-                    {document.ledger.length})
-                  </summary>
-                  {filterLabel !== 'all' && (
-                    <p className="muted">
-                      Label:{' '}
-                      {document.trips.find((t) => t.label === filterLabel)
-                        ?.name ?? filterLabel}{' '}
-                      ·{' '}
-                      {fromDate === '2000-01-01' && toDate === '2100-12-31'
-                        ? 'all dates'
-                        : 'selected dates'}
-                    </p>
-                  )}
-                  <details className="history-filter-options">
-                    <summary>
-                      Filters
-                      {filterParty !== 'all' ||
-                      filterCategory !== 'all' ||
-                      filterTraveler !== 'all' ||
-                      filterLabel !== 'all' ||
-                      fromDate !== `${month}-01` ||
-                      toDate !==
-                        `${month}-${new Date(Date.UTC(year, index, 0)).getUTCDate()}`
-                        ? ' · active'
-                        : ''}
-                    </summary>
-                    <div className="history-filters">
-                      <div className="input-row">
-                        <label>
-                          From date
-                          <input
-                            aria-label="History from date"
-                            type="date"
-                            min="2000-01-01"
-                            max="2100-12-31"
-                            value={fromDate}
-                            onChange={(e) => setFromDate(e.target.value)}
-                          />
-                        </label>
-                        <label>
-                          To date
-                          <input
-                            aria-label="History to date"
-                            type="date"
-                            min="2000-01-01"
-                            max="2100-12-31"
-                            value={toDate}
-                            onChange={(e) => setToDate(e.target.value)}
-                          />
-                        </label>
-                      </div>
-                      <div className="input-row">
-                        <label>
-                          Person / household
-                          <Select
-                            aria-label="History party"
-                            value={filterParty}
-                            onChange={(e) => setFilterParty(e.target.value)}
-                          >
-                            <option value="all">Everyone</option>
-                            {PARTIES.map((p) => (
-                              <option key={p} value={p}>
-                                {partyName(document, p)}
-                              </option>
-                            ))}
-                          </Select>
-                        </label>
-                        <label>
-                          Category
-                          <Select
-                            aria-label="History category"
-                            value={filterCategory}
-                            onChange={(e) => setFilterCategory(e.target.value)}
-                          >
-                            <option value="all">All categories</option>
-                            {categories.map((c) => (
-                              <option key={c} value={c}>
-                                {c}
-                              </option>
-                            ))}
-                          </Select>
-                        </label>
-                      </div>
-                      <label>
-                        Label / trip
-                        <Select
-                          aria-label="History label"
-                          value={filterLabel}
-                          onChange={(e) => setFilterLabel(e.target.value)}
-                        >
-                          <option value="all">All labels</option>
-                          {labelOptions.map((label) => (
-                            <option key={label} value={label}>
-                              {document.trips.find((t) => t.label === label)
-                                ?.name ?? label}
-                            </option>
-                          ))}
-                        </Select>
-                      </label>
-                      <label>
-                        Who traveled
-                        <Select
-                          aria-label="History traveler"
-                          value={filterTraveler}
-                          onChange={(event) =>
-                            setFilterTraveler(event.target.value)
-                          }
-                        >
-                          <option value="all">All travelers</option>
-                          {document.memberNames.map((name, index) => (
-                            <option key={index} value={index}>
-                              {name}
-                            </option>
-                          ))}
-                        </Select>
-                      </label>
-                      <p className="muted">
-                        Dates, category, labels and Who traveled also filter
-                        spending. Who traveled uses each trip’s traveler list,
-                        independently of the payer. Person / household filters
-                        history involvement only; choose spending responsibility
-                        below. Outstanding balances stay unchanged.
-                      </p>
-                    </div>
-                    <button
-                      className="text-button"
-                      onClick={() => {
-                        setFromDate(`${month}-01`);
-                        setToDate(
-                          `${month}-${new Date(Date.UTC(year, index, 0)).getUTCDate()}`,
-                        );
-                        setFilterParty('all');
-                        setFilterCategory('all');
-                        setFilterLabel('all');
-                        setFilterTraveler('all');
-                      }}
+                <h3>
+                  Expenses, debts &amp; payment history (
+                  {document.ledger.length})
+                </h3>
+                {filterLabel !== 'all' && (
+                  <p className="muted">
+                    Label:{' '}
+                    {document.trips.find((t) => t.label === filterLabel)
+                      ?.name ?? filterLabel}{' '}
+                    ·{' '}
+                    {fromDate === '2000-01-01' && toDate === '2100-12-31'
+                      ? 'all dates'
+                      : 'selected dates'}
+                  </p>
+                )}
+                {history.length ? (
+                  history.map((event) => (
+                    <article
+                      className={`activity-row ${reversed.has(event.id) ? 'reversed-entry' : ''}`}
+                      key={event.id}
+                      aria-label={`${event.kind}: ${label(event)}`}
                     >
-                      Reset filters
-                    </button>
-                  </details>
-                  {fromDate > toDate && (
-                    <p className="validation" role="alert">
-                      From date must not follow To date.
-                    </p>
-                  )}
-                  {history.length ? (
-                    history.map((event) => (
-                      <article
-                        className={`activity-row ${reversed.has(event.id) ? 'reversed-entry' : ''}`}
-                        key={event.id}
-                        aria-label={`${event.kind}: ${label(event)}`}
-                      >
-                        <div className="activity-summary">
-                          <strong className="activity-title">
-                            {label(event)}
-                          </strong>
-                          {member ? (
-                            <SignedMoney
-                              value={memberImpact(
-                                event,
-                                member,
-                                document.ledger,
-                              )}
-                              label="Effect on your net balance"
-                            />
-                          ) : (
-                            <span className="muted">Choose identity</span>
+                      <div className="activity-summary">
+                        <strong className="activity-title">
+                          {label(event)}
+                        </strong>
+                        {member ? (
+                          <SignedMoney
+                            value={memberImpact(event, member, document.ledger)}
+                            label="Effect on your net balance"
+                          />
+                        ) : (
+                          <span className="muted">Choose identity</span>
+                        )}
+                      </div>
+                      {event.kind === 'expense' && (
+                        <small className="activity-caption">
+                          {partyName(document, event.payer)} paid{' '}
+                          {money(event.amountMinor)}
+                        </small>
+                      )}
+                      {event.kind === 'settlement' && (
+                        <small className="activity-caption">
+                          {partyName(document, event.from)} paid{' '}
+                          {money(event.amountMinor)}
+                        </small>
+                      )}
+                      {event.kind === 'debt' && (
+                        <small className="activity-caption">
+                          {partyName(document, event.debtor)} owes{' '}
+                          {partyName(document, event.creditor)}{' '}
+                          {money(event.amountMinor)} · debt
+                        </small>
+                      )}
+                      {event.kind === 'fund-movement' && (
+                        <small className="activity-caption">
+                          Moved {money(event.amountMinor)}
+                        </small>
+                      )}
+                      <details className="entry-details">
+                        <summary>Details</summary>
+                        <div className="entry-detail-content">
+                          <p>
+                            {event.date}
+                            {reversed.has(event.id) ? ' · Reversed' : ''}
+                          </p>
+                          <p>
+                            {event.actor === 'automatic' ? (
+                              'Added automatically from recurring plan'
+                            ) : (
+                              <>
+                                Recorded by {partyName(document, event.actor)} ·{' '}
+                                {new Date(event.createdAt).toLocaleString()}
+                              </>
+                            )}
+                          </p>
+                          {event.kind === 'expense' && (
+                            <>
+                              <p>
+                                Paid from{' '}
+                                {event.source === 'household'
+                                  ? `${event.fund ?? 'operating'} funds`
+                                  : 'personal funds'}
+                              </p>
+                              <p>
+                                {event.category}
+                                {event.labels.length
+                                  ? ` · ${event.labels.join(' · ')}`
+                                  : ''}
+                              </p>
+                              <p>
+                                {event.splitMode === 'equal'
+                                  ? 'Equal split'
+                                  : event.splitMode === 'percentage'
+                                    ? 'Percentage split'
+                                    : 'Exact amounts'}{' '}
+                                ·{' '}
+                                {PARTIES.filter((_, i) => event.shares[i] > 0)
+                                  .map(
+                                    (p) =>
+                                      `${partyName(document, p)} ${money(event.shares[PARTIES.indexOf(p)])}`,
+                                  )
+                                  .join(' · ')}
+                              </p>
+                            </>
                           )}
-                        </div>
-                        {event.kind === 'expense' && (
-                          <small className="activity-caption">
-                            {partyName(document, event.payer)} paid{' '}
-                            {money(event.amountMinor)}
-                          </small>
-                        )}
-                        {event.kind === 'settlement' && (
-                          <small className="activity-caption">
-                            {partyName(document, event.from)} paid{' '}
-                            {money(event.amountMinor)}
-                          </small>
-                        )}
-                        {event.kind === 'debt' && (
-                          <small className="activity-caption">
-                            {partyName(document, event.debtor)} owes{' '}
-                            {partyName(document, event.creditor)}{' '}
-                            {money(event.amountMinor)} · debt
-                          </small>
-                        )}
-                        {event.kind === 'fund-movement' && (
-                          <small className="activity-caption">
-                            Moved {money(event.amountMinor)}
-                          </small>
-                        )}
-                        <details className="entry-details">
-                          <summary>Details</summary>
-                          <div className="entry-detail-content">
-                            <p>
-                              {event.date}
-                              {reversed.has(event.id) ? ' · Reversed' : ''}
-                            </p>
-                            <p>
-                              {event.actor === 'automatic' ? (
-                                'Added automatically from recurring plan'
-                              ) : (
-                                <>
-                                  Recorded by {partyName(document, event.actor)}{' '}
-                                  · {new Date(event.createdAt).toLocaleString()}
-                                </>
+                          {event.kind === 'settlement' && (
+                            <>
+                              {event.note && <p>{event.note}</p>}
+                              {(event.from === 'household' ||
+                                event.to === 'household') && (
+                                <p>
+                                  Household account: {event.fund ?? 'operating'}
+                                </p>
                               )}
+                              <p>
+                                The signed amount shows debt reduction, not
+                                income or spending.
+                              </p>
+                            </>
+                          )}
+                          {event.kind === 'debt' && (
+                            <p>
+                              {partyName(document, event.debtor)} owes{' '}
+                              {partyName(document, event.creditor)}{' '}
+                              {money(event.amountMinor)}. This debt does not
+                              count as spending.
                             </p>
-                            {event.kind === 'expense' && (
-                              <>
-                                <p>
-                                  Paid from{' '}
-                                  {event.source === 'household'
-                                    ? `${event.fund ?? 'operating'} funds`
-                                    : 'personal funds'}
-                                </p>
-                                <p>
-                                  {event.category}
-                                  {event.labels.length
-                                    ? ` · ${event.labels.join(' · ')}`
-                                    : ''}
-                                </p>
-                                <p>
-                                  {event.splitMode === 'equal'
-                                    ? 'Equal split'
-                                    : event.splitMode === 'percentage'
-                                      ? 'Percentage split'
-                                      : 'Exact amounts'}{' '}
-                                  ·{' '}
-                                  {PARTIES.filter((_, i) => event.shares[i] > 0)
-                                    .map(
-                                      (p) =>
-                                        `${partyName(document, p)} ${money(event.shares[PARTIES.indexOf(p)])}`,
-                                    )
-                                    .join(' · ')}
-                                </p>
-                              </>
-                            )}
-                            {event.kind === 'settlement' && (
-                              <>
-                                {event.note && <p>{event.note}</p>}
-                                {(event.from === 'household' ||
-                                  event.to === 'household') && (
-                                  <p>
-                                    Household account:{' '}
-                                    {event.fund ?? 'operating'}
-                                  </p>
-                                )}
-                                <p>
-                                  The signed amount shows debt reduction, not
-                                  income or spending.
-                                </p>
-                              </>
-                            )}
-                            {event.kind === 'debt' && (
-                              <p>
-                                {partyName(document, event.debtor)} owes{' '}
-                                {partyName(document, event.creditor)}{' '}
-                                {money(event.amountMinor)}. This debt does not
-                                count as spending.
-                              </p>
-                            )}
-                            {event.kind === 'fund-movement' && (
-                              <p>
-                                {event.from} →{' '}
-                                {event.to === 'external'
-                                  ? 'outside tracked funds'
-                                  : event.to}
-                                {' · '}no effect on personal debt
-                              </p>
-                            )}
-                            {event.kind === 'reversal' && <p>{event.reason}</p>}
-                            {!reversed.has(event.id) &&
-                              event.kind !== 'reversal' && (
-                                <div className="entry-actions">
-                                  {event.kind === 'expense' && (
-                                    <button
-                                      className="text-button"
-                                      disabled={disabled || editor !== null}
-                                      onClick={() =>
-                                        edit({
-                                          type: 'expense',
-                                          original: event,
-                                        })
-                                      }
-                                    >
-                                      Correct
-                                    </button>
-                                  )}
+                          )}
+                          {event.kind === 'fund-movement' && (
+                            <p>
+                              {event.from} →{' '}
+                              {event.to === 'external'
+                                ? 'outside tracked funds'
+                                : event.to}
+                              {' · '}no effect on personal debt
+                            </p>
+                          )}
+                          {event.kind === 'reversal' && <p>{event.reason}</p>}
+                          {!reversed.has(event.id) &&
+                            event.kind !== 'reversal' && (
+                              <div className="entry-actions">
+                                {event.kind === 'expense' && (
                                   <button
                                     className="text-button"
                                     disabled={disabled || editor !== null}
                                     onClick={() =>
-                                      edit({ type: 'reverse', target: event })
+                                      edit({
+                                        type: 'expense',
+                                        original: event,
+                                      })
                                     }
                                   >
-                                    Reverse
+                                    Correct
                                   </button>
-                                </div>
-                              )}
-                          </div>
-                        </details>
-                      </article>
-                    ))
-                  ) : (
-                    <p className="empty-copy">No entries in this range.</p>
-                  )}
-                </details>
+                                )}
+                                <button
+                                  className="text-button"
+                                  disabled={disabled || editor !== null}
+                                  onClick={() =>
+                                    edit({ type: 'reverse', target: event })
+                                  }
+                                >
+                                  Reverse
+                                </button>
+                              </div>
+                            )}
+                        </div>
+                      </details>
+                    </article>
+                  ))
+                ) : (
+                  <p className="empty-copy">No entries in this range.</p>
+                )}
               </section>
               <section
                 className="panel category-panel"
                 aria-label="Spending by category"
+                hidden={historyView !== 'spending'}
               >
-                <details className="standalone-details">
-                  <summary>Spending by category</summary>
-                  <label className="spending-scope">
-                    Spending for
-                    <Select
-                      aria-label="Spending scope"
-                      value={spendingScope}
-                      onChange={(e) =>
-                        setSpendingScope(e.target.value as SpendingScope)
-                      }
-                    >
-                      <option value="total">Total</option>
-                      <option value="household">Household</option>
-                      {(['a', 'b'] as const).map((p) => (
-                        <option key={p} value={p}>
-                          {partyName(document, p)}
-                        </option>
-                      ))}
-                    </Select>
-                  </label>
-                  <small className="muted">
-                    By who bears the cost, regardless of who paid. Date,
-                    category and label filters apply.
-                  </small>
-                  <span className="sr-only" data-testid="actual-spending-total">
-                    {money(total)}
-                  </span>
-                  <CategoryPie spending={spending} />
-                  {!spending.length && (
-                    <p className="empty-copy">
-                      No expenses for this view and date range.
-                    </p>
-                  )}
-                </details>
+                <h3>Spending by category</h3>
+                <label className="spending-scope">
+                  Spending for
+                  <Select
+                    aria-label="Spending scope"
+                    value={spendingScope}
+                    onChange={(e) =>
+                      setSpendingScope(e.target.value as SpendingScope)
+                    }
+                  >
+                    <option value="total">Total</option>
+                    <option value="household">Household</option>
+                    {(['a', 'b'] as const).map((p) => (
+                      <option key={p} value={p}>
+                        {partyName(document, p)}
+                      </option>
+                    ))}
+                  </Select>
+                </label>
+                <small className="muted">
+                  By who bears the cost, regardless of who paid. Date, category
+                  and label filters apply.
+                </small>
+                <span className="sr-only" data-testid="actual-spending-total">
+                  {money(total)}
+                </span>
+                <CategoryPie spending={spending} />
+                {!spending.length && (
+                  <p className="empty-copy">
+                    No expenses for this view and date range.
+                  </p>
+                )}
               </section>
-              {fundActivity}
+              <div hidden={historyView !== 'funds'}>{fundActivity}</div>
             </div>
           )}
         </Modal>

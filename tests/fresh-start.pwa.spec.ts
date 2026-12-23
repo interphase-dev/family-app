@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import type { HouseholdPlan } from '@family/shared';
-import { addEntry, connect, navigate } from './helpers';
+import {
+  addEntry,
+  connect,
+  navigate,
+  openSyncSettings,
+  syncStatus,
+  chooseChoice,
+} from './helpers';
 import {
   readDeviceHousehold,
   seedFreshStartHousehold,
@@ -63,19 +70,17 @@ test('a fresh JSON replaces GitHub and an offline device without restoring old a
     sha: 'original',
   };
   await connect(page);
-  const status = (device: typeof page) =>
-    device
-      .getByRole('region', { name: 'Device synchronization' })
-      .getByRole('status');
+  const status = (device: typeof page) => syncStatus(device);
   await expect(status(page)).toContainText('Synced with');
   await other.goto('http://localhost:4173/family-app/');
   await connect(other);
   await expect(status(other)).toContainText('Synced with');
+  await chooseChoice(other, 'Settings section', 'household');
   await other.getByLabel('Your identity').selectOption('1');
   await otherContext.setOffline(true);
   await navigate(other, 'Overview');
   await addEntry(other);
-  await other.getByLabel('Entry type').selectOption('debt');
+  await chooseChoice(other, 'Entry type', 'debt');
   const debt = other.getByRole('form', { name: 'Add debt', exact: true });
   await debt.getByLabel('Who owes', { exact: true }).selectOption('b');
   await debt
@@ -156,7 +161,7 @@ test('a fresh JSON replaces GitHub and an offline device without restoring old a
   await expect(other.getByTestId('savings-funds')).toHaveText('€0.00');
   expect((await readDeviceHousehold(other)).ledger).toEqual([]);
   await addEntry(other);
-  await other.getByLabel('Entry type').selectOption('debt');
+  await chooseChoice(other, 'Entry type', 'debt');
   await debt.getByLabel('Who owes', { exact: true }).selectOption('b');
   await debt
     .getByLabel('Who is owed', { exact: true })
@@ -165,7 +170,7 @@ test('a fresh JSON replaces GitHub and an offline device without restoring old a
   await debt.getByLabel('Debt description').fill('Activity after fresh start');
   await debt.getByRole('button', { name: 'Save debt', exact: true }).click();
   await expect.poll(() => remoteDocument().ledger.length).toBe(1);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now', exact: true }).click();
   await expect(status(page)).toContainText('Synced with');
   const synced = await readDeviceHousehold(page);

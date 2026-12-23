@@ -1,4 +1,7 @@
 import {
+  openSyncSettings,
+  syncStatus,
+  chooseChoice,
   openHomeHistory,
   closeHomeHistory,
   addEntry,
@@ -137,8 +140,16 @@ test('branch-published PWA keeps plans and confirmed funds offline', async ({
   await page.reload();
   await expect(page.getByTestId('savings-funds')).toHaveText('€200.00');
   await addEntry(page);
-  await expect(page.getByLabel('Quick paid by')).toBeVisible();
-  await expect(page.getByLabel('Quick expense type')).toBeVisible();
+  await expect(
+    page
+      .getByRole('group', { name: 'Who paid', exact: true })
+      .locator('input:checked'),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole('group', { name: 'Expense split', exact: true })
+      .locator('input:checked'),
+  ).toBeVisible();
   await expect(page.getByLabel('Split method')).toHaveCount(0);
   await page.getByLabel('Expense description').fill('Offline purchase');
   await page.getByLabel('Expense amount', { exact: true }).fill('20');
@@ -212,18 +223,14 @@ test('branch-published PWA keeps plans and confirmed funds offline', async ({
   await expect(page.getByTestId('annual-household-income')).toHaveText(
     '€67,200.00',
   );
-  await page
-    .getByText('2 · Rates & purchase assumptions', { exact: true })
-    .click();
+  await page.getByText('Edit assumptions', { exact: true }).click();
   await page.getByLabel('Full repayment term (years)').fill('20');
   await page.reload();
   await navigate(page, 'Investments');
   await expect(page.getByTestId('annual-household-income')).toHaveText(
     '€67,200.00',
   );
-  await page
-    .getByText('2 · Rates & purchase assumptions', { exact: true })
-    .click();
+  await page.getByText('Edit assumptions', { exact: true }).click();
   await expect(page.getByLabel('Full repayment term (years)')).toHaveValue(
     '20',
   );
@@ -359,17 +366,13 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     );
     await device.goto('http://localhost:4173/family-app/');
   }
-  const status = (device: typeof page) =>
-    device
-      .getByRole('region', { name: 'Device synchronization' })
-      .getByRole('status');
+  const status = (device: typeof page) => syncStatus(device);
   await setSavings(page, '200');
   await connect(page);
   await expect(status(page)).toContainText('Synced with');
   expect(writes).toBe(1);
   await page.reload();
-  await navigate(page, 'Settings');
-  await page.getByText('Sync & backups', { exact: true }).click();
+  await openSyncSettings(page);
   await expect(page.getByRole('button', { name: 'Sync now' })).toBeVisible();
   await expect(page.getByLabel('GitHub token')).toHaveCount(0);
   await expect(status(page)).toContainText('Synced with');
@@ -380,13 +383,12 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await second.getByRole('button', { name: 'Disconnect', exact: true }).click();
   await expect(second.getByLabel('GitHub token')).toBeVisible();
   await second.reload();
-  await navigate(second, 'Settings');
-  await second.getByText('Sync & backups', { exact: true }).click();
+  await openSyncSettings(second);
   await expect(second.getByLabel('GitHub token')).toBeVisible();
 
   await setSavings(second, '300');
   await setSavings(page, '250');
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await expect.poll(() => writes).toBe(2);
   await expect(status(page)).toContainText('Synced with');
   await connect(second);
@@ -414,11 +416,11 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await expect(page.getByTestId('savings-funds')).toHaveText('€125.00');
   await expect(second.getByTestId('savings-funds')).toHaveText('€125.00');
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect.poll(() => writes).toBe(3);
   await secondContext.setOffline(false);
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect.poll(() => writes).toBe(4);
   await expect(status(second)).toContainText('Synced with');
@@ -447,11 +449,11 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     );
   }
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
   await secondContext.setOffline(false);
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await page.getByRole('button', { name: 'Sync now' }).click();
@@ -500,10 +502,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await handledDialog4;
   await expect(page.getByTestId('balance-a')).toHaveText('€0.00');
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
@@ -526,10 +528,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await handledDialog5;
   await expect(page.getByTestId('savings-funds')).toHaveText('€230.00');
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
@@ -557,11 +559,11 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .getByRole('button', { name: 'Save expense', exact: true })
     .click();
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
   await secondContext.setOffline(false);
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
@@ -575,10 +577,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .getByRole('button', { name: 'Confirm my savings transfer', exact: true })
     .click();
   await handledDialog7;
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
@@ -594,10 +596,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await navigate(page, 'Monthly plan');
   await page.getByLabel('Contribution method').selectOption('income');
   await page.getByRole('button', { name: 'Save monthly plan' }).click();
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Investments');
@@ -637,10 +639,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .getByRole('button', { name: 'Save trip savings', exact: true })
     .click();
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Travel');
@@ -685,10 +687,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .click();
   await expect(page.locator('.message.success')).toBeVisible();
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Monthly plan');
@@ -717,10 +719,10 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .click();
   await expect(page.locator('.message.success')).toBeVisible();
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(page)).toContainText('Synced with');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Monthly plan');
@@ -769,10 +771,11 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     page.locator('.test-activity-cleanup').getByRole('status'),
   ).toContainText('Test expenses and settlements deleted');
   await context.setOffline(false);
+  await chooseChoice(page, 'Settings section', 'sync');
   await page.getByRole('button', { name: 'Sync now', exact: true }).click();
   await expect(status(page)).toContainText('Synced with');
   await secondContext.setOffline(false);
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now', exact: true }).click();
   await expect(status(second)).toContainText('Synced with');
   const afterCleanup = JSON.parse(
@@ -794,6 +797,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     'legacyDrafts',
   ])
     expect(afterCleanup[field]).toEqual(withIncome[field]);
+  await chooseChoice(second, 'Settings section', 'household');
   await second.locator('.test-activity-cleanup > summary').click();
   await expect(
     second.getByRole('button', {
@@ -803,6 +807,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   ).toBeDisabled();
   await second.reload();
   await navigate(second, 'Settings');
+  await chooseChoice(second, 'Settings section', 'household');
   await second.locator('.test-activity-cleanup > summary').click();
   await expect(
     second.getByRole('button', {
@@ -811,11 +816,14 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     }),
   ).toBeDisabled();
   // A standalone debt created offline synchronizes without becoming spending.
-  await second.getByText('Sync & backups', { exact: true }).click();
+  await second
+    .getByRole('group', { name: 'Settings section' })
+    .getByRole('radio', { name: 'Sync & backups', exact: true })
+    .check();
   await context.setOffline(true);
   await navigate(page, 'Overview');
   await addEntry(page);
-  await page.getByLabel('Entry type').selectOption('debt');
+  await chooseChoice(page, 'Entry type', 'debt');
   const debtForm = page.getByRole('form', { name: 'Add debt', exact: true });
   await debtForm.getByLabel('Who owes', { exact: true }).selectOption('b');
   await debtForm
@@ -828,7 +836,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
     .click();
   await expect(debtForm).toHaveCount(0);
   await context.setOffline(false);
-  await navigate(page, 'Settings');
+  await openSyncSettings(page);
   await page.getByRole('button', { name: 'Sync now', exact: true }).click();
   await expect(status(page)).toContainText('Synced with');
   await second.getByRole('button', { name: 'Sync now', exact: true }).click();
@@ -860,7 +868,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await expect(second.getByTestId('balance-b')).toHaveText('−€15.00');
   await openHomeHistory(second, 'spending');
   await expect(second.getByTestId('actual-spending-total')).toHaveText('€0.00');
-  await navigate(second, 'Settings');
+  await openSyncSettings(second);
   await second.getByRole('button', { name: 'Sync now', exact: true }).click();
   await expect(status(second)).toContainText('Synced with');
   const withDebt = JSON.parse(
@@ -896,13 +904,10 @@ test('invalid tokens are not remembered after reopening the app', async ({
   );
   await page.goto('./');
   await connect(page);
-  const status = page
-    .getByRole('region', { name: 'Device synchronization' })
-    .getByRole('status');
+  const status = syncStatus(page);
   await expect(status).toContainText('invalid or expired');
   await page.reload();
-  await navigate(page, 'Settings');
-  await page.getByText('Sync & backups', { exact: true }).click();
+  await openSyncSettings(page);
   await expect(page.getByLabel('GitHub token')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sync now' })).toHaveCount(0);
 });
@@ -937,9 +942,7 @@ test('background synchronization keeps navigation available while financial edit
   );
   await page.goto('./');
   await connect(page);
-  const status = page
-    .getByRole('region', { name: 'Device synchronization' })
-    .getByRole('status');
+  const status = syncStatus(page);
   await expect(status).toContainText('Synchronizing');
   await expect(
     page.getByRole('button', { name: 'Overview', exact: true }),

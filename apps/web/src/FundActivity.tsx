@@ -65,8 +65,8 @@ export function FundActivity({
     document.transferRetractions.map((r) => [r.confirmationId, r]),
   );
   return (
-    <details className="panel fund-activity">
-      <summary>Fund activity</summary>
+    <section className="panel fund-activity" aria-label="Fund activity">
+      <h3>Fund activity</h3>
       <button
         className="secondary"
         disabled={disabled || open}
@@ -168,8 +168,7 @@ export function FundActivity({
             <p className="muted">
               Record a movement already made. Transfers change fund balances
               without creating spending or personal debt. For a purchase, use
-              Add entry → Expense and choose the paying fund under Advanced
-              options.
+              Add entry → Expense and choose the paying fund under Custom.
             </p>
             {to === 'external' && (
               <p className="muted">
@@ -226,9 +225,8 @@ export function FundActivity({
         <p className="muted">No confirmed contributions yet.</p>
       )}
       <p className="muted">
-        Movements and their reversal controls appear in Expenses &amp; payment
-        history.
+        Movements and their reversal controls appear in the Entries view.
       </p>
-    </details>
+    </section>
   );
 }

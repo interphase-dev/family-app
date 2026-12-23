@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Locator } from '@playwright/test';
 export async function openHomeHistory(
   page: Page,
   section?: 'entries' | 'spending' | 'funds',
@@ -12,20 +12,7 @@ export async function openHomeHistory(
       .getByRole('button', { name: 'Home history', exact: true })
       .click();
   await expect(dialog).toBeVisible();
-  if (section) {
-    const selectors = {
-      entries: '.ledger-history > details',
-      spending: '.category-panel > details',
-      funds: '.fund-activity',
-    };
-    const details = dialog.locator(selectors[section]);
-    if (
-      !(await details.evaluate(
-        (element) => (element as HTMLDetailsElement).open,
-      ))
-    )
-      await details.locator(':scope > summary').click();
-  }
+  if (section) await chooseChoice(dialog, 'History view', section);
 }
 export async function closeHomeHistory(page: Page) {
   const dialog = page.getByRole('dialog', {
@@ -91,16 +78,15 @@ export async function setSavings(page: Page, value: string) {
     'Saved on this device',
   );
 }
-export async function connect(page: Page) {
+export async function openSyncSettings(page: Page) {
   await navigate(page, 'Settings');
-  const panel = page.getByRole('region', { name: 'Device synchronization' });
-  if (
-    !(await panel.locator('details').getAttribute('open')) &&
-    !(await panel
-      .locator('details')
-      .evaluate((e) => (e as HTMLDetailsElement).open))
-  )
-    await panel.getByText('Sync & backups', { exact: true }).click();
+  await chooseChoice(page, 'Settings section', 'sync');
+}
+export function syncStatus(page: Page) {
+  return page.locator('.sync-status:visible');
+}
+export async function connect(page: Page) {
+  await openSyncSettings(page);
   await page.getByLabel('GitHub token').fill('github_pat_fake_test_only');
   await page.getByRole('button', { name: 'Connect family-data' }).click();
 }
@@ -120,4 +106,15 @@ export async function confirm(page: Page, member: '0' | '1') {
       await expect(button).toHaveCount(0);
     }
   }
+}
+
+export async function chooseChoice(
+  root: Page | Locator,
+  label: string,
+  value: string,
+) {
+  await root
+    .getByRole('group', { name: label, exact: true })
+    .locator(`input[value="${value}"]`)
+    .check();
 }

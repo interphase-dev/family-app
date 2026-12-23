@@ -1,8 +1,8 @@
 
-const VERSION = '1653469f5d1b0c35';
+const VERSION = 'b579b231265b21cb';
 const PREFIX = 'family-shell-' + encodeURIComponent(self.registration.scope) + '-';
 const CACHE = PREFIX + VERSION;
-const FILES = ["assets/HistoryPanel-DbLTMaZp.js","assets/demo-household-DZU2JSpq.js","assets/fancy-canvas-LICENSE.txt","assets/index-ByBIE2Pm.js","assets/index-DSNnGBcq.css","assets/lightweight-charts-LICENSE.txt","assets/lightweight-charts-NOTICE.txt","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"].map(path => new URL(path, self.registration.scope).href);
+const FILES = ["assets/HistoryPanel-x2B0lCpQ.js","assets/demo-household-DZU2JSpq.js","assets/fancy-canvas-LICENSE.txt","assets/index-DfDwBxCY.css","assets/index-DfXjFnMQ.js","assets/lightweight-charts-LICENSE.txt","assets/lightweight-charts-NOTICE.txt","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"].map(path => new URL(path, self.registration.scope).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
 });

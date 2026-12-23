@@ -188,6 +188,7 @@ test('overview uses a single member balance, compact due captions, separate pane
       exact: true,
     }),
   ).toBeVisible();
+  await openHomeHistory(page, 'spending');
   await expect(
     page.getByRole('region', { name: 'Spending by category', exact: true }),
   ).toBeVisible();
@@ -385,10 +386,9 @@ test('charts remain usable at 320 pixels, adapt to light mode and reject invalid
   await seed(page);
   await navigate(page, 'Settings');
   await page
-    .getByRole('region', { name: 'Appearance', exact: true })
-    .locator('summary')
-    .first()
-    .click();
+    .getByRole('group', { name: 'Settings section' })
+    .getByRole('radio', { name: 'Appearance', exact: true })
+    .check();
   await page.getByLabel('Theme', { exact: true }).selectOption('light');
   await navigate(page, 'Charts');
   await expect(
@@ -478,11 +478,11 @@ test('overview category pie shows whole slices, filtered totals and a readable l
   await expect(category.getByRole('progressbar')).toHaveCount(0);
   await expect(category.locator('figcaption')).toContainText('100%');
   await expect(category.locator('figcaption')).toContainText('€80.00');
-  const history = page.getByRole('region', {
-    name: 'Expenses, debts and payment history',
+  const history = page.getByRole('dialog', {
+    name: 'Home history',
     exact: true,
   });
-  await openHomeHistory(page, 'entries');
+  await openHomeHistory(page, 'spending');
   await history.getByText('Filters', { exact: true }).click();
   await history.getByLabel('History to date').fill('2026-03-31');
   await expect(pie.locator('path')).toHaveCount(2);

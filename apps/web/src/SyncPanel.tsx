@@ -4,7 +4,6 @@ import {
   postDueRecurringExpenses,
 } from '@family/domain';
 import { confirmAction } from './Confirmation';
-import { ChevronDown } from './ChevronDown';
 import { downloadHouseholdBackup } from './household-backup';
 import { useEffect, useRef, useState } from 'react';
 import { GitHubHousehold, reconcile, sameHousehold } from './household-sync';
@@ -216,83 +215,77 @@ export function SyncPanel({
   }
   return (
     <section className="panel sync-panel" aria-label="Device synchronization">
-      <details>
-        <summary>
-          <span className="sync-title">Sync &amp; backups</span>
-          <span className="sync-status" role="status">
-            {status}
-          </span>
-          <ChevronDown className="disclosure-icon" />
-        </summary>
-        <div className="sync-content">
-          {!token ? (
-            <form onSubmit={(event) => void connectToken(event)}>
-              <label>
-                GitHub token
-                <input
-                  aria-label="GitHub token"
-                  type="password"
-                  autoComplete="off"
-                  disabled={working || !tokenReady}
-                  spellCheck={false}
-                  value={tokenInput}
-                  onChange={(event) => setTokenInput(event.target.value)}
-                  required
-                />
-              </label>
-              <button
-                type="submit"
-                disabled={working || !tokenReady || !tokenInput.trim()}
-              >
-                Connect family-data
-              </button>
-              <p>
-                Use a fine-grained token restricted to private family-data with
-                Contents read/write. The connection is remembered on this device
-                until you disconnect or clear browser data.
-              </p>
-            </form>
-          ) : (
-            <div className="sync-actions">
-              <button
-                disabled={working || dirty}
-                onClick={() => void synchronize()}
-              >
-                Sync now
-              </button>
-              <button
-                disabled={working || dirty}
-                onClick={async () => {
-                  if (
-                    await confirmAction(
-                      'Replace unsynced plan settings with GitHub? Transfer confirmations will be preserved. Export your device copy first if needed.',
-                    )
+      <div className="section-heading sync-heading">
+        <h2>Sync &amp; backups</h2>
+        <span className="sync-status" role="status">
+          {status}
+        </span>
+      </div>
+      <div className="sync-content">
+        {!token ? (
+          <form onSubmit={(event) => void connectToken(event)}>
+            <label>
+              GitHub token
+              <input
+                aria-label="GitHub token"
+                type="password"
+                autoComplete="off"
+                disabled={working || !tokenReady}
+                spellCheck={false}
+                value={tokenInput}
+                onChange={(event) => setTokenInput(event.target.value)}
+                required
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={working || !tokenReady || !tokenInput.trim()}
+            >
+              Connect family-data
+            </button>
+            <p>
+              Use a fine-grained token restricted to private family-data with
+              Contents read/write. The connection is remembered on this device
+              until you disconnect or clear browser data.
+            </p>
+          </form>
+        ) : (
+          <div className="sync-actions">
+            <button
+              disabled={working || dirty}
+              onClick={() => void synchronize()}
+            >
+              Sync now
+            </button>
+            <button
+              disabled={working || dirty}
+              onClick={async () => {
+                if (
+                  await confirmAction(
+                    'Replace unsynced plan settings with GitHub? Transfer confirmations will be preserved. Export your device copy first if needed.',
                   )
-                    void synchronize(true);
-                }}
-              >
-                Recover from GitHub
-              </button>
-              <button disabled={working} onClick={() => void disconnect()}>
-                Disconnect
-              </button>
-            </div>
-          )}
-          <button
-            disabled={working || dirty}
-            onClick={() => void exportDraft()}
-          >
-            Export household JSON
-          </button>
-          {dirty && <p>Save your changes before synchronizing or exporting.</p>}
-          <small>
-            The token stays on this device and is excluded from JSON backups.
-            Sync runs while the app is open. Browser storage can be cleared;
-            pending changes are not backed up. Tokens grant access to all
-            records in family-data.
-          </small>
-        </div>
-      </details>
+                )
+                  void synchronize(true);
+              }}
+            >
+              Recover from GitHub
+            </button>
+            <button disabled={working} onClick={() => void disconnect()}>
+              Disconnect
+            </button>
+          </div>
+        )}
+        <button disabled={working || dirty} onClick={() => void exportDraft()}>
+          Export household JSON
+        </button>
+        {dirty && <p>Save your changes before synchronizing or exporting.</p>}
+        <small>
+          The token stays on this device and is excluded from JSON backups. Sync
+          runs while the app is open. Browser storage can be cleared; pending
+          changes are not backed up. Tokens grant access to all records in
+          family-data.
+        </small>
+      </div>
     </section>
   );
 }

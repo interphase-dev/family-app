@@ -23,9 +23,7 @@ test('income, fair percentage funding and affordability work together without cr
   await expect(
     page.getByLabel('Full repayment term (years)'),
   ).not.toBeVisible();
-  await page
-    .getByText('2 · Rates & purchase assumptions', { exact: true })
-    .click();
+  await page.getByText('Edit assumptions', { exact: true }).click();
   const before = await page.getByTestId('home-low-price').innerText();
   await page.getByLabel('Full repayment term (years)').fill('20');
   expect(await page.getByTestId('home-low-price').innerText()).not.toBe(before);
@@ -74,9 +72,7 @@ test('income, fair percentage funding and affordability work together without cr
   await expect(page.getByLabel('Contribution method')).toHaveValue('fixed');
   await navigate(page, 'Investments');
   await page.getByLabel('Investment income month').fill('2026-02');
-  await page
-    .getByText('2 · Rates & purchase assumptions', { exact: true })
-    .click();
+  await page.getByText('Edit assumptions', { exact: true }).click();
   await expect(page.getByLabel('Full repayment term (years)')).toHaveValue(
     '20',
   );

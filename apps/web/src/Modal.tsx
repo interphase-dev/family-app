@@ -34,14 +34,16 @@ export function Modal({
   const release = useRef<(() => Promise<void>) | null>(null);
   const completion = useRef<(() => void) | null>(null);
   const latestDismiss = useRef(onDismiss);
+  const latestBeforeDismiss = useRef(beforeDismiss);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   latestDismiss.current = onDismiss;
+  latestBeforeDismiss.current = beforeDismiss;
   useEffect(() => {
     const element = dialog.current!;
     const previousFocus = document.activeElement as HTMLElement | null;
     element.showModal();
     const initialFocus = element.querySelector<HTMLElement>(
-      '[autofocus], [role="option"][aria-selected="true"]:not(:disabled)',
+      '[autofocus], [data-primary-field], [role="option"][aria-selected="true"]:not(:disabled)',
     );
     initialFocus?.focus({ preventScroll: true });
     initialFocus?.scrollIntoView({ block: 'nearest' });
@@ -66,9 +68,14 @@ export function Modal({
     let mounted = true;
     queueMicrotask(() => {
       if (mounted)
-        release.current = openBackLayer(() => {
-          (completion.current ?? latestDismiss.current)();
-        });
+        release.current = openBackLayer(
+          () => {
+            (completion.current ?? latestDismiss.current)();
+          },
+          beforeDismiss
+            ? () => latestBeforeDismiss.current?.() ?? Promise.resolve(true)
+            : undefined,
+        );
     });
     return () => {
       mounted = false;
@@ -81,7 +88,7 @@ export function Modal({
       if (previousFocus?.isConnected)
         previousFocus.focus({ preventScroll: true });
     };
-  }, []);
+  }, [!!beforeDismiss]);
   async function close(action: () => void = latestDismiss.current) {
     if (completion.current) return;
     if (beforeDismiss && !(await beforeDismiss())) {

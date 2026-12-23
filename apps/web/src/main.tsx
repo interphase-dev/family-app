@@ -1,3 +1,4 @@
+import { ChoiceGroup } from './ChoiceGroup';
 import { ActionMenu } from './ActionMenu';
 import { confirmAction, ConfirmationHost } from './Confirmation';
 import { Select } from './Select';
@@ -1107,6 +1108,7 @@ function Settings({
 }
 function App() {
   const appearance = useAppearance();
+  const [settingsSection, setSettingsSection] = useState('household');
   const [member, setMember] = useState(() => {
     if (demoMode) return '0';
     try {
@@ -1331,7 +1333,10 @@ function App() {
                 title="Settings"
                 aria-current={view === 'settings' ? 'page' : undefined}
                 disabled={busy}
-                onClick={() => changeView('settings')}
+                onClick={() => {
+                  setSettingsSection('household');
+                  void changeView('settings');
+                }}
               >
                 <svg
                   width="22"
@@ -1432,6 +1437,21 @@ function App() {
               {notice}
             </div>
           )}
+          {view === 'settings' && (
+            <ChoiceGroup
+              label="Settings section"
+              className="view-switch settings-sections"
+              value={settingsSection}
+              onChange={setSettingsSection}
+              options={[
+                { value: 'household', label: 'Household' },
+                { value: 'appearance', label: 'Appearance' },
+                ...(!demoMode
+                  ? [{ value: 'sync', label: 'Sync & backups' }]
+                  : []),
+              ]}
+            />
+          )}
           {!document ? (
             <section className="panel">
               <h2>
@@ -1500,19 +1520,24 @@ function App() {
                 />
               )}
               {view === 'settings' && (
-                <Settings
-                  month={month}
-                  member={member}
-                  setMember={chooseMember}
-                  document={document}
-                  disabled={busy || syncBusy}
-                  commit={commit}
-                  onDirty={setDirty}
-                />
+                <div hidden={settingsSection !== 'household'}>
+                  <Settings
+                    month={month}
+                    member={member}
+                    setMember={chooseMember}
+                    document={document}
+                    disabled={busy || syncBusy}
+                    commit={commit}
+                    onDirty={setDirty}
+                  />
+                </div>
               )}
             </>
           )}
-          <div className="settings-pane" hidden={view !== 'settings'}>
+          <div
+            className="settings-pane"
+            hidden={view !== 'settings' || settingsSection !== 'appearance'}
+          >
             <AppearancePanel {...appearance} />
             {SHOW_SAMPLE_HOUSEHOLD && !demoMode && (
               <section className="panel">
@@ -1529,6 +1554,11 @@ function App() {
                 </a>
               </section>
             )}
+          </div>
+          <div
+            className="settings-pane"
+            hidden={view !== 'settings' || settingsSection !== 'sync'}
+          >
             {!demoMode && (
               <SyncPanel
                 dirty={dirty || busy}
@@ -1543,7 +1573,7 @@ function App() {
           </div>
           <footer>
             <span>EUR · Europe/Busingen</span>
-            {view !== 'settings' && (
+            {(view !== 'settings' || settingsSection !== 'sync') && (
               <span className="sync-status" role="status">
                 {demoMode
                   ? 'Sample data · not saved or synchronized'

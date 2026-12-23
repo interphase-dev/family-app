@@ -1,5 +1,5 @@
 import { postDueRecurringExpenses } from '@family/domain';
-import { openHomeHistory, addEntry, navigate } from './helpers';
+import { chooseChoice, openHomeHistory, addEntry, navigate } from './helpers';
 
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -48,17 +48,31 @@ test('Home history is icon-only, protects fund drafts, and closes correctly with
     }),
   ).toBeVisible();
   await expect(
+    history.getByRole('group', { name: 'History view' }).getByRole('radio'),
+  ).toHaveCount(3);
+  await openHomeHistory(page, 'spending');
+  await expect(
     history.getByRole('region', { name: 'Spending by category', exact: true }),
   ).toBeVisible();
   await expect(
-    history.getByText('Fund activity', { exact: true }),
-  ).toBeVisible();
+    history.getByRole('region', {
+      name: 'Expenses, debts and payment history',
+    }),
+  ).toHaveCount(0);
   await openHomeHistory(page, 'funds');
+  await expect(
+    history.getByRole('region', { name: 'Fund activity' }),
+  ).toBeVisible();
   await history
     .getByRole('button', { name: 'Move or withdraw funds', exact: true })
     .click();
   await history.getByLabel('Fund movement amount').fill('10');
   await history.getByLabel('Fund movement description').fill('Keep this draft');
+  await expect(
+    history
+      .getByRole('group', { name: 'History view' })
+      .getByRole('radio', { name: 'Entries', exact: true }),
+  ).toBeDisabled();
   await page.keyboard.press('Escape');
   const confirmation = page.locator('.confirmation-dialog');
   await expect(confirmation).toBeVisible();
@@ -389,26 +403,21 @@ test('themed pickers select values, skip disabled options and restore focus', as
   await expect(identity).toBeFocused();
   await navigate(page, 'Overview');
   await addEntry(page);
-  await page.getByLabel('Quick paid by').click();
-  await page
-    .getByRole('dialog')
-    .getByRole('option', { name: 'Household', exact: true })
-    .click();
-  await page.getByLabel('Quick expense type').click();
+  await chooseChoice(page, 'Who paid', 'household');
+  const split = page.getByRole('group', { name: 'Expense split', exact: true });
   await expect(
-    page
-      .getByRole('dialog')
-      .getByRole('option', { name: 'Personal', exact: true }),
+    split.getByRole('radio', { name: 'Personal', exact: true }),
   ).toBeDisabled();
-  await page.keyboard.press('Home');
   await expect(
-    page
-      .getByRole('dialog')
-      .getByRole('option', { name: 'Paid for household', exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.getByLabel('Quick expense type')).toHaveValue('household');
+    split.getByRole('radio', { name: '50/50', exact: true }),
+  ).toBeDisabled();
+  await expect(
+    split.getByRole('radio', { name: 'Paid for household', exact: true }),
+  ).toBeChecked();
+  await expect(
+    page.getByRole('dialog', { name: 'Add entry', exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('.select-dialog')).toHaveCount(0);
 });
 
 async function seedManyCategories(page: Page) {
@@ -542,7 +551,10 @@ test('Back closes a picker, protects an unfinished entry, and returns to its par
   await page.getByLabel('Expense description').fill('Keep my draft');
   await page.getByLabel('Actual expense category', { exact: true }).click();
   await page.goBack();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.select-dialog')).toHaveCount(0);
+  await expect(
+    page.getByRole('dialog', { name: 'Add entry', exact: true }),
+  ).toBeVisible();
   await expect(page.getByLabel('Expense description')).toHaveValue(
     'Keep my draft',
   );
@@ -589,7 +601,7 @@ test('canceling Back keeps plan edits and accepting Back never saves the draft',
   );
 });
 
-test('leaving an editor through navigation does not add a duplicate parent screen to Back', async ({
+test('closing the entry sheet before navigation does not add a duplicate parent screen to Back', async ({
   page,
 }) => {
   await page.goto('/?demo=1');
@@ -597,11 +609,15 @@ test('leaving an editor through navigation does not add a duplicate parent scree
   await navigate(page, 'Overview');
   await addEntry(page);
   await page.getByLabel('Expense description').fill('Discard when leaving');
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page
+    .getByRole('dialog', { name: 'Add entry', exact: true })
+    .getByRole('button', { name: 'Close dialog', exact: true })
+    .click();
   await page
     .locator('.confirmation-dialog')
     .getByTestId('confirm-action')
     .click();
+  await navigate(page, 'Settings');
   await expect(
     page.getByRole('heading', { name: 'Settings', exact: true }),
   ).toBeVisible();
@@ -651,4 +667,53 @@ test('manage menus dismiss with Back or Escape and confirmations never record ca
     .click();
   await expect(page.getByTestId('operating-funds')).toHaveText(money!);
   await expect(transfer).toBeVisible();
+});
+
+test('Settings sections keep household drafts and use visible choices at phone width', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+  await navigate(page, 'Settings');
+  const sections = page.getByRole('group', {
+    name: 'Settings section',
+    exact: true,
+  });
+  await expect(sections.getByRole('radio')).toHaveCount(3);
+  await page.getByLabel('First member', { exact: true }).fill('Keep this name');
+  await chooseChoice(page, 'Settings section', 'appearance');
+  const appearance = page.getByRole('region', {
+    name: 'Appearance',
+    exact: true,
+  });
+  await expect(appearance.getByLabel('Theme', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('First member', { exact: true })).toBeHidden();
+  await chooseChoice(page, 'Settings section', 'sync');
+  await expect(
+    page
+      .getByRole('region', { name: 'Device synchronization' })
+      .getByLabel('GitHub token'),
+  ).toBeVisible();
+  await chooseChoice(page, 'Settings section', 'household');
+  await expect(page.getByLabel('First member', { exact: true })).toHaveValue(
+    'Keep this name',
+  );
+  await page.getByRole('button', { name: 'Save members', exact: true }).click();
+  await expect(page.locator('.message.success')).toContainText(
+    'Saved on this device',
+  );
+  await page.reload();
+  await navigate(page, 'Settings');
+  await expect(page.getByLabel('First member', { exact: true })).toHaveValue(
+    'Keep this name',
+  );
+  for (const radio of await sections.getByRole('radio').all()) {
+    const bounds = await radio.boundingBox();
+    expect(bounds!.height).toBeGreaterThanOrEqual(48);
+  }
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

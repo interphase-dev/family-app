@@ -1,4 +1,5 @@
 import {
+  chooseChoice,
   openHomeHistory,
   closeHomeHistory,
   addEntry,
@@ -24,25 +25,28 @@ async function purchase(
   preset = 'equal',
 ) {
   await addEntry(page);
-  const self = await page.getByLabel('Quick paid by').inputValue();
-  await page
-    .getByLabel('Quick paid by')
-    .selectOption(
-      preset === 'household'
-        ? 'household'
-        : preset.startsWith('other-')
-          ? self === 'a'
-            ? 'b'
-            : 'a'
-          : self,
-    );
-  await page
-    .getByLabel('Quick expense type')
-    .selectOption(
-      preset === 'household' || preset.endsWith('advance')
-        ? 'household'
-        : preset.replace('other-', ''),
-    );
+  const self = await page
+    .getByRole('group', { name: 'Who paid', exact: true })
+    .locator('input:checked')
+    .inputValue();
+  await chooseChoice(
+    page,
+    'Who paid',
+    preset === 'household'
+      ? 'household'
+      : preset.startsWith('other-')
+        ? self === 'a'
+          ? 'b'
+          : 'a'
+        : self,
+  );
+  await chooseChoice(
+    page,
+    'Expense split',
+    preset === 'household' || preset.endsWith('advance')
+      ? 'household'
+      : preset.replace('other-', ''),
+  );
   await page.getByLabel('Expense description').fill(description);
   await page.getByLabel('Expense amount', { exact: true }).fill(amount);
 }
@@ -52,12 +56,16 @@ test('standalone debt keeps expense drafts separate, survives reload, and settle
   await page.goto('/');
   await identity(page);
   await addEntry(page);
-  await expect(page.getByLabel('Entry type')).toHaveValue('expense');
+  await expect(
+    page
+      .getByRole('group', { name: 'Entry type', exact: true })
+      .locator('input:checked'),
+  ).toHaveValue('expense');
   await page
     .getByLabel('Expense description', { exact: true })
     .fill('Keep my expense draft');
   await page.getByLabel('Expense amount', { exact: true }).fill('10');
-  await page.getByLabel('Entry type').selectOption('debt');
+  await chooseChoice(page, 'Entry type', 'debt');
   const form = page.getByRole('form', { name: 'Add debt', exact: true });
   await expect(form).toBeVisible();
   await expect(
@@ -73,11 +81,11 @@ test('standalone debt keeps expense drafts separate, survives reload, and settle
   await expect(form.locator('.debt-preview')).toHaveText(
     'Member B owes Member A €20.00.',
   );
-  await page.getByLabel('Entry type').selectOption('expense');
+  await chooseChoice(page, 'Entry type', 'expense');
   await expect(
     page.getByLabel('Expense description', { exact: true }),
   ).toHaveValue('Keep my expense draft');
-  await page.getByLabel('Entry type').selectOption('debt');
+  await chooseChoice(page, 'Entry type', 'debt');
   await expect(form.getByLabel('Debt amount')).toHaveValue('20');
   await form.getByRole('button', { name: 'Save debt', exact: true }).click();
   await expect(form).toHaveCount(0);
@@ -133,7 +141,7 @@ test('debts can be owed by or to Household and reversed without adding expenses'
     ['a', 'household', '10', 'Debt to Household', '+€30.00'],
   ] as const) {
     await addEntry(page);
-    await page.getByLabel('Entry type').selectOption('debt');
+    await chooseChoice(page, 'Entry type', 'debt');
     const form = page.getByRole('form', { name: 'Add debt', exact: true });
     await form.getByLabel('Who owes', { exact: true }).selectOption(debtor);
     await form
@@ -220,6 +228,7 @@ test('expenses, partial repayments and corrections retain history and carry debt
   await expect(page.getByTestId('balance-a')).toHaveText('+€35.00');
   await openHomeHistory(page, 'spending');
   await expect(page.getByTestId('actual-spending-total')).toHaveText('€100.00');
+  await openHomeHistory(page, 'entries');
   await expect(
     page.getByRole('article', { name: 'expense: Dinner', exact: true }),
   ).toHaveCount(2);
@@ -719,10 +728,10 @@ test('Quick and Custom are separate and category spending assigns costs to respo
     await expect(
       form
         .getByRole('group', { name: 'Quick expense setup', exact: true })
-        .getByRole('combobox'),
+        .getByRole('group'),
     ).toHaveCount(2);
-    await form.getByLabel('Quick paid by').selectOption(paidBy);
-    await form.getByLabel('Quick expense type').selectOption(kind);
+    await chooseChoice(form, 'Who paid', paidBy);
+    await chooseChoice(form, 'Expense split', kind);
     await form.getByLabel('Expense description').fill(description);
     await form.getByLabel('Expense amount', { exact: true }).fill(amount);
     await form.getByLabel('Actual expense category').selectOption(category);
@@ -765,8 +774,8 @@ test('Quick and Custom are separate and category spending assigns costs to respo
   await openHomeHistory(page, 'entries');
   await page.getByText('Filters', { exact: true }).click();
   await page.getByLabel('History party').selectOption('a');
-  await report.getByLabel('Spending scope').selectOption('total');
   await openHomeHistory(page, 'spending');
+  await report.getByLabel('Spending scope').selectOption('total');
   await expect(report.getByTestId('actual-spending-total')).toHaveText(
     '€450.00',
   );
@@ -783,8 +792,16 @@ test('Quick and Custom are separate and category spending assigns costs to respo
   await page.getByLabel('Expense description').fill('Mode switch');
   await page.getByLabel('Expense amount', { exact: true }).fill('12');
   await page.getByRole('button', { name: 'Custom', exact: true }).click();
-  await expect(page.getByLabel('Quick paid by')).toHaveCount(0);
-  await expect(page.getByLabel('Quick expense type')).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('group', { name: 'Who paid', exact: true })
+      .locator('input:checked'),
+  ).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('group', { name: 'Expense split', exact: true })
+      .locator('input:checked'),
+  ).toHaveCount(0);
   await expect(page.getByLabel('Expense payer')).toBeVisible();
   await expect(page.getByLabel('Split method')).toBeVisible();
   await expect(page.getByLabel('Expense description')).toHaveValue(
@@ -823,8 +840,16 @@ test('correcting in Quick preserves the other payer and assigns the corrected fu
     page.getByRole('button', { name: 'Custom', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Quick', exact: true }).click();
-  await expect(page.getByLabel('Quick paid by')).toHaveValue('b');
-  await expect(page.getByLabel('Quick expense type')).toHaveValue('full');
+  await expect(
+    page
+      .getByRole('group', { name: 'Who paid', exact: true })
+      .locator('input:checked'),
+  ).toHaveValue('b');
+  await expect(
+    page
+      .getByRole('group', { name: 'Expense split', exact: true })
+      .locator('input:checked'),
+  ).toHaveValue('full');
   await expect(page.getByLabel('Correction reason')).toBeVisible();
   await page.getByLabel('Expense amount', { exact: true }).fill('60');
   await page.getByLabel('Correction reason').fill('Corrected ticket price');

@@ -135,7 +135,8 @@ export function Investments({
       >
         <h2>Home affordability</h2>
         <details className="calculator-options">
-          <summary>1 · Monthly loan budget</summary>
+          <summary>Edit assumptions</summary>
+          <h3>Monthly loan budget</h3>
           <p className="muted">
             Household net income × housing share, minus monthly ownership costs
             and existing debt payments.
@@ -153,9 +154,7 @@ export function Investments({
             building fees. €350–500 is an editable starting estimate.
           </small>
           {field('otherDebtMinor', 'Other monthly debt payments (€)')}
-        </details>
-        <details className="calculator-options">
-          <summary>2 · Rates &amp; purchase assumptions</summary>
+          <h3>Rates &amp; purchase assumptions</h3>
           <div className="input-row">
             {field('rateLowBasisPoints', 'Best-case annual interest (%)')}
             {field('rateHighBasisPoints', 'Worst-case annual interest (%)')}

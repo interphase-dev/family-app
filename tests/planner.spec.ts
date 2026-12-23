@@ -200,7 +200,10 @@ test('appearance persists across reopening, updates real bar colors and respects
     name: 'Appearance',
     exact: true,
   });
-  await appearance.locator('summary').first().click();
+  await page
+    .getByRole('group', { name: 'Settings section' })
+    .getByRole('radio', { name: 'Appearance', exact: true })
+    .check();
   await page.getByLabel('Theme', { exact: true }).selectOption('light');
   await page.getByLabel('Bar effect', { exact: true }).selectOption('prism');
   await expect(appearance.getByRole('radio')).toHaveCount(5);
@@ -230,7 +233,10 @@ test('appearance persists across reopening, updates real bar colors and respects
   await page.getByRole('radio', { name: 'Replicant', exact: true }).check();
   await page.reload();
   await navigate(page, 'Settings');
-  await appearance.locator('summary').first().click();
+  await page
+    .getByRole('group', { name: 'Settings section' })
+    .getByRole('radio', { name: 'Appearance', exact: true })
+    .check();
   await expect(
     page.getByRole('radio', { name: 'Replicant', exact: true }),
   ).toBeChecked();
@@ -249,7 +255,10 @@ test('appearance persists across reopening, updates real bar colors and respects
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.getByTestId('operating-funds')).toHaveText('€0.00');
   await navigate(page, 'Settings');
-  await appearance.locator('summary').first().click();
+  await page
+    .getByRole('group', { name: 'Settings section' })
+    .getByRole('radio', { name: 'Appearance', exact: true })
+    .check();
   await expect(
     page.getByRole('progressbar', { name: 'Savings preview', exact: true }),
   ).toHaveCSS('--stop-1', '#12abcd');
