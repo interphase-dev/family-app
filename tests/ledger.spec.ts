@@ -82,7 +82,7 @@ test('standalone debt keeps expense drafts separate, survives reload, and settle
   await form.getByRole('button', { name: 'Save debt', exact: true }).click();
   await expect(form).toHaveCount(0);
   await expect(page.getByTestId('balance-a')).toHaveText('+€20.00');
-  await expect(page.getByTestId('balance-b')).toHaveText('−€20.00');
+  await expect(page.getByTestId('balance-b')).toHaveCount(0);
   await page.reload();
   await expect(page.getByTestId('balance-a')).toHaveText('+€20.00');
   await openHomeHistory(page, 'spending');
@@ -118,7 +118,7 @@ test('standalone debt keeps expense drafts separate, survives reload, and settle
     await openHomeHistory(page, 'spending');
     await expect(page.getByTestId('actual-spending-total')).toHaveText('€0.00');
   }
-  await expect(page.getByTestId('balance-b')).toHaveText('€0.00');
+  await expect(page.getByTestId('balance-b')).toHaveCount(0);
   await expect(page.getByTestId('operating-funds')).toHaveText('€0.00');
   await expect(page.getByTestId('savings-funds')).toHaveText('€0.00');
 });
@@ -145,7 +145,7 @@ test('debts can be owed by or to Household and reversed without adding expenses'
     await expect(form).toHaveCount(0);
     await expect(page.getByTestId('balance-a')).toHaveText(expected);
   }
-  await expect(page.getByTestId('balance-household')).toHaveText('−€30.00');
+  await expect(page.getByTestId('balance-household')).toHaveCount(0);
   await openHomeHistory(page, 'spending');
   await openHomeHistory(page, 'spending');
   await expect(page.getByTestId('actual-spending-total')).toHaveText('€0.00');
@@ -164,7 +164,7 @@ test('debts can be owed by or to Household and reversed without adding expenses'
     .getByRole('button', { name: 'Record reversal', exact: true })
     .click();
   await expect(page.getByTestId('balance-a')).toHaveText('+€40.00');
-  await expect(page.getByTestId('balance-household')).toHaveText('−€40.00');
+  await expect(page.getByTestId('balance-household')).toHaveCount(0);
   await openHomeHistory(page, 'spending');
   await expect(page.getByTestId('actual-spending-total')).toHaveText('€0.00');
 });
@@ -181,7 +181,7 @@ test('expenses, partial repayments and corrections retain history and carry debt
   await purchase(page, 'Dinner', '80');
   await page.getByRole('button', { name: 'Save expense', exact: true }).click();
   await expect(page.getByTestId('balance-a')).toHaveText('+€40.00');
-  await expect(page.getByTestId('balance-b')).toHaveText('−€40.00');
+  await expect(page.getByTestId('balance-b')).toHaveCount(0);
   await expect(
     page.getByRole('heading', { name: 'Suggested payments', exact: true }),
   ).not.toBeVisible();
@@ -263,7 +263,7 @@ test('household advances reserve funds and household spending creates no duplica
   await identity(page);
   await purchase(page, 'Groceries', '80', 'advance');
   await page.getByRole('button', { name: 'Save expense', exact: true }).click();
-  await expect(page.getByTestId('balance-household')).toHaveText('−€80.00');
+  await expect(page.getByTestId('balance-a')).toHaveText('+€80.00');
   await expect(page.getByTestId('operating-funds')).toHaveText('-€80.00');
   await expect(
     page.getByRole('heading', { name: 'Suggested payments', exact: true }),
@@ -283,11 +283,11 @@ test('household advances reserve funds and household spending creates no duplica
     .getByRole('button', { name: 'Record payment', exact: true })
     .click();
   await handledDialog2;
-  await expect(page.getByTestId('balance-household')).toHaveText('€0.00');
+  await expect(page.getByTestId('balance-a')).toHaveText('€0.00');
   await expect(page.getByTestId('operating-funds')).toHaveText('-€80.00');
   await purchase(page, 'Household bill', '20', 'household');
   await page.getByRole('button', { name: 'Save expense', exact: true }).click();
-  await expect(page.getByTestId('balance-household')).toHaveText('€0.00');
+  await expect(page.getByTestId('balance-a')).toHaveText('€0.00');
   await expect(page.getByTestId('operating-funds')).toHaveText('-€100.00');
   await openHomeHistory(page, 'spending');
   await openHomeHistory(page, 'spending');
@@ -402,7 +402,7 @@ test('schema2 upgrades preserve recorded funds, member identity and recurring pl
   await page.getByLabel('Planning month').fill('2026-11');
   await expect(page.getByTestId('operating-funds')).toHaveText('-€500.00');
   await expect(page.getByTestId('savings-funds')).toHaveText('€100.00');
-  await expect(page.getByTestId('balance-a')).toHaveText('€0.00');
+  await expect(page.getByTestId('balance-b')).toHaveText('€0.00');
   await navigate(page, 'Settings');
   await expect(page.getByLabel('Your identity')).toHaveValue('1');
   await expect(page.getByLabel('First member', { exact: true })).toHaveValue(
@@ -441,10 +441,7 @@ test('quick setups record the other payer with compact personal history and hidd
     'color',
     'rgb(255, 181, 70)',
   );
-  await expect(page.getByTestId('balance-b')).toHaveCSS(
-    'color',
-    'rgb(55, 219, 234)',
-  );
+  await expect(page.getByTestId('balance-b')).toHaveCount(0);
   await openHomeHistory(page, 'entries');
   await expect(page.getByLabel('History from date')).not.toBeVisible();
   const row = page.getByRole('article', {

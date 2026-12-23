@@ -47,15 +47,12 @@ import { Travel } from './Travel';
 import { TestActivityCleanup } from './TestActivityCleanup';
 import { FreshStartPanel } from './FreshStartPanel';
 import { HistoryButton } from './HistoryButton';
+import { formatMoney as money } from './SignedMoney';
 import { decodeHousehold } from './household-sync';
 const demoMode =
   new URLSearchParams(window.location.search).get('demo') === '1';
 const SHOW_SAMPLE_HOUSEHOLD = false;
 
-const money = (value: number) =>
-  new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(
-    value / 100,
-  );
 const amountInput = (value: number) => (value / 100).toFixed(2);
 const monthName = (month: string) =>
   new Intl.DateTimeFormat('en-GB', {

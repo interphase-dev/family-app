@@ -1,7 +1,10 @@
+const currencyFormat = new Intl.NumberFormat(undefined, {
+  style: 'currency',
+  currency: 'EUR',
+  useGrouping: true,
+});
 export const formatMoney = (value: number) =>
-  new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(
-    value / 100,
-  );
+  currencyFormat.format(value / 100);
 export function SignedMoney({
   value,
   testId,

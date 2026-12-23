@@ -1491,6 +1491,39 @@ select {
 .balance-row strong {
   text-align: right;
 }
+.selected-balance {
+  display: grid;
+  gap: 8px;
+  border-bottom: 0;
+}
+.selected-balance strong {
+  text-align: left;
+  font-size: clamp(28px, 6vw, 36px);
+  line-height: 1.15;
+}
+.balance-caption {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+.balance-details > summary,
+.expense-optional-fields > summary {
+  min-height: 48px;
+  padding-block: 12px;
+  cursor: pointer;
+}
+.balance-details > p {
+  margin-block: 8px;
+}
+.personal-settlement {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 8px;
+}
+.personal-settlement strong {
+  white-space: nowrap;
+}
 .suggestion-row > div {
   display: flex;
   gap: 12px;
@@ -1529,6 +1562,28 @@ select {
 .identity-settings label {
   display: grid;
   gap: 8px;
+}
+.ledger-editor .expense-amount-field > input {
+  min-height: 64px;
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.expense-optional-content {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+.expense-split-preview {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--soft);
+  font-size: 14px;
+}
+.expense-split-preview p {
+  margin-top: 6px;
+  color: var(--muted);
 }
 .split-rows {
   display: grid;
@@ -2722,7 +2777,11 @@ nav button.nav-icon {
 }
 .quick-expense-setup {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+.quick-expense-setup > small {
+  grid-column: 1 / -1;
 }
 .custom-expense-setup {
   padding-top: 4px;

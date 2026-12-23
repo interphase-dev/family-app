@@ -458,7 +458,9 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await expect(status(page)).toContainText('Synced with');
   for (const device of [page, second]) {
     await navigate(device, 'Overview');
-    await expect(device.getByTestId('balance-a')).toHaveText('+€5.00');
+    await expect(
+      device.getByTestId(device === page ? 'balance-a' : 'balance-b'),
+    ).toHaveText(device === page ? '+€5.00' : '−€5.00');
     await openHomeHistory(device, 'spending');
     await openHomeHistory(device, 'spending');
     await expect(device.getByTestId('actual-spending-total')).toHaveText(
@@ -505,7 +507,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await second.getByRole('button', { name: 'Sync now' }).click();
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
-  await expect(second.getByTestId('balance-a')).toHaveText('€0.00');
+  await expect(second.getByTestId('balance-b')).toHaveText('€0.00');
   // A dated offline movement changes the accounts on both devices, never spending/debt.
   await navigate(page, 'Overview');
   await context.setOffline(true);
@@ -533,7 +535,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await navigate(second, 'Overview');
   await expect(second.getByTestId('savings-funds')).toHaveText('€230.00');
   await expect(second.getByTestId('operating-funds')).toHaveText('€20.00');
-  await expect(second.getByTestId('balance-a')).toHaveText('€0.00');
+  await expect(second.getByTestId('balance-b')).toHaveText('€0.00');
   // An offline retraction must survive another device uploading a stale confirmation.
   await navigate(page, 'Overview');
   await context.setOffline(true);
@@ -833,7 +835,7 @@ test('devices synchronize plans, recover conflicts and merge independent offline
   await expect(status(second)).toContainText('Synced with');
   await navigate(second, 'Overview');
   await expect(second.getByTestId('balance-b')).toHaveText('−€25.00');
-  await expect(second.getByTestId('balance-household')).toHaveText('+€25.00');
+  await expect(second.getByTestId('balance-household')).toHaveCount(0);
   await openHomeHistory(second, 'spending');
   await openHomeHistory(second, 'spending');
   await expect(second.getByTestId('actual-spending-total')).toHaveText('€0.00');

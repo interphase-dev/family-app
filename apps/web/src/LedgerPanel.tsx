@@ -29,15 +29,13 @@ import type {
   SplitMode,
 } from '@family/shared';
 import type { SpendingScope } from '@family/domain';
-import { SignedMoney } from './SignedMoney';
+import { SignedMoney, formatMoney as money } from './SignedMoney';
 import { CategoryPie } from './CategoryPie';
 import { DebtEditor } from './DebtEditor';
 import { HistoryButton } from './HistoryButton';
 import { Modal } from './Modal';
-const money = (value: number) =>
-  new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(
-    value / 100,
-  );
+import { MoneyInput } from './MoneyInput';
+import { moneyInputValue, parseMoneyInput } from './money-input';
 const inputMoney = (value: number) => (value / 100).toFixed(2);
 type Commit = (doc: HouseholdPlan) => Promise<boolean>;
 type Common = {
@@ -88,7 +86,7 @@ function ExpenseEditor({
     [createdAt] = useState(() => new Date().toISOString());
   const [description, setDescription] = useState(original?.description ?? '');
   const [amount, setAmount] = useState(
-    original ? inputMoney(original.amountMinor) : '',
+    original ? moneyInputValue(original.amountMinor) : '',
   );
   const [date, setDate] = useState(original?.date ?? today);
   const [payer, setPayer] = useState<Party>(original?.payer ?? actor);
@@ -123,7 +121,11 @@ function ExpenseEditor({
   const [values, setValues] = useState<string[]>(
     original
       ? original.splitInput.map((v) =>
-          original.splitMode === 'equal' ? String(v) : inputMoney(v),
+          original.splitMode === 'equal'
+            ? String(v)
+            : original.splitMode === 'amount'
+              ? moneyInputValue(v)
+              : inputMoney(v),
         )
       : ['50', '50', '0'],
   );
@@ -143,16 +145,18 @@ function ExpenseEditor({
     ]),
   ];
   let candidate: PostedExpense | null = null,
-    validation = '';
+    validation = '',
+    amountRead = false;
   try {
-    const amountMinor = parseMoney(amount);
+    const amountMinor = parseMoneyInput(amount);
+    amountRead = true;
     const splitInput = (
       mode === 'equal'
         ? selected.map((v) => (v ? 1 : 0))
         : values.map((v) =>
             mode === 'percentage'
               ? parsePercentage(v || '0')
-              : parseMoney(v || '0'),
+              : parseMoneyInput(v || '0'),
           )
     ) as Shares;
     const shares = splitAmount(amountMinor, mode, splitInput);
@@ -209,7 +213,8 @@ function ExpenseEditor({
   }
   function changeMode(next: SplitMode) {
     const shares = candidate?.shares ?? [0, 0, 0];
-    if (next === 'amount') setValues(shares.map(inputMoney));
+    if (next === 'amount')
+      setValues(shares.map((share) => moneyInputValue(share)));
     if (next === 'percentage')
       setValues(
         splitAmount(
@@ -254,6 +259,54 @@ function ExpenseEditor({
     >
       <fieldset disabled={disabled}>
         <h3>{original ? 'Correct expense' : 'Add expense'}</h3>
+        <label className="expense-amount-field">
+          Amount (€)
+          <MoneyInput
+            aria-label="Expense amount"
+            value={amount}
+            onValueChange={setAmount}
+            data-primary-field
+            autoComplete="transaction-amount"
+            required
+          />
+        </label>
+        <label>
+          Description
+          <input
+            aria-label="Expense description"
+            value={description}
+            maxLength={120}
+            onChange={(e) => setDescription(e.target.value)}
+            required
+          />
+        </label>
+        <label>
+          Category
+          <Select
+            aria-label="Actual expense category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {categories.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+            <option value="">Custom category…</option>
+          </Select>
+        </label>
+        {!category && (
+          <label>
+            Custom category
+            <input
+              aria-label="Actual custom category"
+              maxLength={40}
+              value={customCategory}
+              onChange={(e) => setCustomCategory(e.target.value)}
+              required
+            />
+          </label>
+        )}
         <div
           className="expense-mode-switch"
           role="group"
@@ -328,86 +381,47 @@ function ExpenseEditor({
             )}
           </div>
         )}
-        <label>
-          Description
-          <input
-            aria-label="Expense description"
-            value={description}
-            maxLength={120}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          Amount (€)
-          <input
-            aria-label="Expense amount"
-            inputMode="decimal"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            required
-          />
-        </label>
-        <label>
-          Category
-          <Select
-            aria-label="Actual expense category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-            <option value="">Custom category…</option>
-          </Select>
-        </label>
-        {!category && (
-          <label>
-            Custom category
-            <input
-              aria-label="Actual custom category"
-              maxLength={40}
-              value={customCategory}
-              onChange={(e) => setCustomCategory(e.target.value)}
-              required
-            />
-          </label>
-        )}
-        <label>
-          Labels <small>Optional, separated by commas</small>
-          <input
-            aria-label="Actual expense labels"
-            value={labels}
-            onChange={(e) => setLabels(e.target.value)}
-          />
-        </label>
-        {document.trips.length > 0 && (
-          <Select
-            aria-label="Add trip label"
-            value=""
-            onChange={(e) => {
-              const value = e.target.value;
-              if (
-                value &&
-                !labels
-                  .split(',')
-                  .map((s) => s.trim())
-                  .includes(value)
-              )
-                setLabels(labels.trim() ? `${labels}, ${value}` : value);
-            }}
-          >
-            <option value="">Add a trip label…</option>
-            {document.trips.map((t) => (
-              <option key={t.id} value={t.label}>
-                {t.name}
-                {t.archived ? ' (archived)' : ''}
-              </option>
-            ))}
-          </Select>
-        )}
+        <details
+          className="expense-optional-fields"
+          open={!!original?.labels.length}
+        >
+          <summary>Labels &amp; trip</summary>
+          <div className="expense-optional-content">
+            <label>
+              Labels <small>Optional, separated by commas</small>
+              <input
+                aria-label="Actual expense labels"
+                value={labels}
+                onChange={(e) => setLabels(e.target.value)}
+              />
+            </label>
+            {document.trips.length > 0 && (
+              <Select
+                aria-label="Add trip label"
+                value=""
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (
+                    value &&
+                    !labels
+                      .split(',')
+                      .map((s) => s.trim())
+                      .includes(value)
+                  )
+                    setLabels(labels.trim() ? `${labels}, ${value}` : value);
+                }}
+              >
+                <option value="">Add a trip label…</option>
+                {document.trips.map((t) => (
+                  <option key={t.id} value={t.label}>
+                    {t.name}
+                    {t.archived ? ' (archived)' : ''}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </div>
+        </details>
         {entryMode === 'custom' && (
           <section
             className="custom-expense-setup"
@@ -511,16 +525,32 @@ function ExpenseEditor({
                     ) : (
                       <label>
                         {partyName(document, party)}
-                        <input
-                          aria-label={`${partyName(document, party)} ${mode === 'amount' ? 'split amount' : 'split percentage'}`}
-                          inputMode="decimal"
-                          value={values[i]}
-                          onChange={(e) => {
-                            const next = [...values];
-                            next[i] = e.target.value;
-                            setValues(next);
-                          }}
-                        />
+                        {mode === 'amount' ? (
+                          <MoneyInput
+                            aria-label={`${partyName(document, party)} split amount`}
+                            value={values[i]}
+                            onValueChange={(value) =>
+                              setValues(
+                                values.map((old, index) =>
+                                  index === i ? value : old,
+                                ),
+                              )
+                            }
+                          />
+                        ) : (
+                          <input
+                            aria-label={`${partyName(document, party)} split percentage`}
+                            inputMode="decimal"
+                            value={values[i]}
+                            onChange={(event) =>
+                              setValues(
+                                values.map((old, index) =>
+                                  index === i ? event.target.value : old,
+                                ),
+                              )
+                            }
+                          />
+                        )}
                       </label>
                     )}
                     <span>
@@ -537,6 +567,23 @@ function ExpenseEditor({
             </div>
           </section>
         )}
+        {candidate && (
+          <div className="expense-split-preview" aria-live="polite">
+            <strong>
+              {source === 'household'
+                ? `Paid from ${fund} funds`
+                : `Paid by ${partyName(document, payer)}`}
+            </strong>
+            <p>
+              {PARTIES.filter((_, index) => candidate.shares[index] > 0)
+                .map(
+                  (party) =>
+                    `${partyName(document, party)} ${money(candidate.shares[PARTIES.indexOf(party)])}`,
+                )
+                .join(' · ')}
+            </p>
+          </div>
+        )}
         {original && (
           <label>
             Correction reason
@@ -549,7 +596,8 @@ function ExpenseEditor({
             />
           </label>
         )}
-        {(error || (amount && validation)) && (
+        {(error ||
+          (amount && (!amountRead || description.trim()) && validation)) && (
           <p className="validation" role="alert">
             {error || validation}
           </p>
@@ -885,9 +933,10 @@ export function LedgerPanel({
           : panel.current;
       const form = root?.querySelector('form');
       form?.scrollIntoView({ block: 'start' });
-      form
-        ?.querySelector<HTMLElement>('select, input')
-        ?.focus({ preventScroll: true });
+      const field =
+        form?.querySelector<HTMLElement>('[data-primary-field]') ??
+        form?.querySelector<HTMLElement>('select, input');
+      field?.focus({ preventScroll: true });
     }
   }, [editor]);
   const [year, index] = month.split('-').map(Number);
@@ -928,6 +977,9 @@ export function LedgerPanel({
   useEffect(() => () => onDirty(false), [onDirty]);
   const balances = netBalances(document.ledger),
     suggestions = suggestedPayments(document.ledger);
+  const personalPayments = suggestions.filter(
+    (payment) => payment.from === member || payment.to === member,
+  );
   const reversed = new Set(
     document.ledger
       .filter((e) => e.kind === 'reversal')
@@ -1046,26 +1098,51 @@ export function LedgerPanel({
             onClick={() => setHistoryOpen(true)}
           />
         </div>
-        <div className="balance-rows">
-          {PARTIES.map((p) => (
-            <div className="balance-row" key={p}>
-              <span>
-                {partyName(document, p)}
-                {p === member && (
-                  <>
-                    {' '}
-                    <small className="member-you">you</small>
-                  </>
-                )}
-              </span>
-              <SignedMoney
-                testId={`balance-${p}`}
-                value={balances[p]}
-                label={`${partyName(document, p)} net balance`}
-              />
+        {member && (
+          <>
+            <div className="balance-rows">
+              <div className="balance-row selected-balance">
+                <span>
+                  {partyName(document, member)}{' '}
+                  <small className="member-you">you</small>
+                </span>
+                <SignedMoney
+                  testId={`balance-${member}`}
+                  value={balances[member]}
+                  label="Your net balance"
+                />
+              </div>
+              <p className="balance-caption">
+                {balances[member] > 0
+                  ? 'You’re owed overall'
+                  : balances[member] < 0
+                    ? 'You owe overall'
+                    : 'Balanced overall'}
+              </p>
             </div>
-          ))}
-        </div>
+            <details className="balance-details">
+              <summary>Balance details</summary>
+              <p className="muted">Suggested settlement of your net balance.</p>
+              {personalPayments.length ? (
+                personalPayments.map((payment) => (
+                  <div
+                    className="personal-settlement"
+                    key={`${payment.from}:${payment.to}`}
+                  >
+                    <span>
+                      {payment.to === member
+                        ? `${partyName(document, payment.from)} owes you`
+                        : `You owe ${partyName(document, payment.to)}`}
+                    </span>
+                    <strong>{money(payment.amountMinor)}</strong>
+                  </div>
+                ))
+              ) : (
+                <p className="muted">Nothing for you to receive or pay.</p>
+              )}
+            </details>
+          </>
+        )}
         <details
           className="settle-up-section"
           open={settleOpen}

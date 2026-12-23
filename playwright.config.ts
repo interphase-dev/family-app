@@ -3,6 +3,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: [
     'planner.spec.ts',
+    'expense-entry.spec.ts',
     'fresh-start.spec.ts',
     'recurring.spec.ts',
     'ledger.spec.ts',

@@ -242,6 +242,7 @@ test('travel comparison overlays completed trips on all trips and expenses filte
       .getByLabel('Expense description', { exact: true })
       .fill(description);
     await page.getByLabel('Expense amount', { exact: true }).fill(amount);
+    await page.locator('.expense-optional-fields > summary').click();
     // Member B pays both purchases, including the trip only Member A took.
     await page
       .getByLabel('Add trip label', { exact: true })
@@ -387,6 +388,7 @@ test('joint trip goals budget dates, set aside savings once, retain photos and l
     .getByLabel('Expense description', { exact: true })
     .fill('Rome dinner');
   await page.getByLabel('Expense amount', { exact: true }).fill('80');
+  await page.locator('.expense-optional-fields > summary').click();
   await page.getByLabel('Add trip label', { exact: true }).selectOption(label);
   await page.getByRole('button', { name: 'Save expense', exact: true }).click();
   await openHomeHistory(page, 'entries');

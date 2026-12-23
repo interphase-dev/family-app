@@ -71,7 +71,7 @@ test('due household payments reduce operating funds once, retain labels, and cat
   await expect(page.getByTestId('operating-funds')).toHaveText('-€800.00');
   await expect(page.getByTestId('savings-funds')).toHaveText('€0.00');
   await expect(page.getByTestId('balance-a')).toHaveText('€0.00');
-  await expect(page.getByTestId('balance-b')).toHaveText('€0.00');
+  await expect(page.getByTestId('balance-b')).toHaveCount(0);
   await openHomeHistory(page, 'entries');
   await expect(page.locator('.activity-row')).toHaveCount(1);
   const rent = page
