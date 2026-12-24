@@ -1,0 +1,3873 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Family · Mobile menu mockups</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        background: #090d14;
+        color: #edf3f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      header {
+        max-width: 900px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.15;
+        margin: 8px 0 16px;
+      }
+      p,
+      small,
+      code {
+        color: #a3b2c4;
+      }
+      .eyebrow {
+        color: #f3ed62;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 24px 0;
+      }
+      nav a {
+        border: 1px solid #2b3849;
+        padding: 10px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        min-height: 44px;
+        background: #121923;
+      }
+      nav span {
+        color: #a3b2c4;
+        margin-left: 6px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+      }
+      input {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        background: #121923;
+        color: #edf3f8;
+        border: 1px solid #2b3849;
+        border-radius: 12px;
+        font: inherit;
+        padding: 12px 16px;
+        min-height: 48px;
+      }
+      input:focus {
+        outline: 2px solid #f3ed62;
+      }
+      section {
+        margin-top: 44px;
+        scroll-margin-top: 24px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      h2 small {
+        font-size: 14px;
+        font-weight: 400;
+        margin-left: 10px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        border: 1px solid #2b3849;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #121923;
+      }
+      .preview {
+        display: block;
+        height: 260px;
+        overflow: hidden;
+        background: #0c121b;
+      }
+      .preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .caption {
+        padding: 16px;
+      }
+      .caption h3 {
+        font-size: 16px;
+        margin: 8px 0;
+      }
+      .caption h3 a {
+        text-decoration: none;
+      }
+      .caption code {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 11px;
+      }
+      .download {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: 13px;
+        color: #f3ed62;
+      }
+      .note {
+        font-size: 13px;
+      }
+      #result {
+        min-height: 24px;
+      }
+      footer {
+        margin-top: 48px;
+        color: #a3b2c4;
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        body {
+          padding: 24px 16px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow">Family app · 24 December 2026</span>
+      <h1>Mobile menus, one PNG at a time</h1>
+      <p>
+        111 current-UI references across seven sections. Every file shows a
+        separate screen, submenu, picker or dialog, using fictional data. Phone
+        layout: 390 CSS pixels, exported at 2× resolution.
+      </p>
+      <p class="note">
+        Open any image at full size or download it for your image editor. Long
+        forms include their full scrollable content. Read
+        <a href="README.md">the capture notes</a> and use
+        <a href="IMAGE-AI-PROMPT.md">the reusable image-AI prompt</a>.
+      </p>
+    </header>
+    <nav aria-label="Mockup sections">
+      <a href="#01-home">Home <span>40</span></a
+      ><a href="#02-monthly-plan">Monthly plan <span>17</span></a
+      ><a href="#03-charts">Charts <span>9</span></a
+      ><a href="#04-invest">Invest <span>5</span></a
+      ><a href="#05-travel">Travel <span>19</span></a
+      ><a href="#06-settings">Settings <span>17</span></a
+      ><a href="#07-shared">Shared dialogs <span>4</span></a>
+    </nav>
+    <label for="search">Find a menu or field</label
+    ><input
+      id="search"
+      type="search"
+      placeholder="Try debt, flights, filters, savings, palette…"
+    />
+    <p id="result" role="status">111 PNGs</p>
+    <main>
+      <section id="01-home">
+        <h2>Home <small>40 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="home · full overview 01-home/01-overview.png"
+          >
+            <a
+              class="preview"
+              href="01-home/01-overview.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/01-overview.png"
+                alt="Home · full overview"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1954</small>
+              <h3>
+                <a href="01-home/01-overview.png" target="_blank" rel="noopener"
+                  >Home · full overview</a
+                >
+              </h3>
+              <code>01-overview.png</code
+              ><a class="download" href="01-home/01-overview.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="home · your balance details 01-home/02-balance-details.png"
+          >
+            <a
+              class="preview"
+              href="01-home/02-balance-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/02-balance-details.png"
+                alt="Home · your balance details"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 908</small>
+              <h3>
+                <a
+                  href="01-home/02-balance-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Home · your balance details</a
+                >
+              </h3>
+              <code>02-balance-details.png</code
+              ><a
+                class="download"
+                href="01-home/02-balance-details.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settle up · suggested payments 01-home/03-settle-up-suggestions.png"
+          >
+            <a
+              class="preview"
+              href="01-home/03-settle-up-suggestions.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/03-settle-up-suggestions.png"
+                alt="Settle up · suggested payments"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 1316</small>
+              <h3>
+                <a
+                  href="01-home/03-settle-up-suggestions.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settle up · suggested payments</a
+                >
+              </h3>
+              <code>03-settle-up-suggestions.png</code
+              ><a
+                class="download"
+                href="01-home/03-settle-up-suggestions.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settle up · record a payment 01-home/04-record-payment.png"
+          >
+            <a
+              class="preview"
+              href="01-home/04-record-payment.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/04-record-payment.png"
+                alt="Settle up · record a payment"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 1390</small>
+              <h3>
+                <a
+                  href="01-home/04-record-payment.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settle up · record a payment</a
+                >
+              </h3>
+              <code>04-record-payment.png</code
+              ><a class="download" href="01-home/04-record-payment.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settle up · household account 01-home/05-payment-household-account.png"
+          >
+            <a
+              class="preview"
+              href="01-home/05-payment-household-account.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/05-payment-household-account.png"
+                alt="Settle up · household account"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 1808</small>
+              <h3>
+                <a
+                  href="01-home/05-payment-household-account.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settle up · household account</a
+                >
+              </h3>
+              <code>05-payment-household-account.png</code
+              ><a
+                class="download"
+                href="01-home/05-payment-household-account.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="add expense · quick entry 01-home/06-add-expense-quick.png"
+          >
+            <a
+              class="preview"
+              href="01-home/06-add-expense-quick.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/06-add-expense-quick.png"
+                alt="Add expense · quick entry"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2090</small>
+              <h3>
+                <a
+                  href="01-home/06-add-expense-quick.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Add expense · quick entry</a
+                >
+              </h3>
+              <code>06-add-expense-quick.png</code
+              ><a
+                class="download"
+                href="01-home/06-add-expense-quick.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="add expense · custom category 01-home/07-expense-custom-category.png"
+          >
+            <a
+              class="preview"
+              href="01-home/07-expense-custom-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/07-expense-custom-category.png"
+                alt="Add expense · custom category"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2268</small>
+              <h3>
+                <a
+                  href="01-home/07-expense-custom-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Add expense · custom category</a
+                >
+              </h3>
+              <code>07-expense-custom-category.png</code
+              ><a
+                class="download"
+                href="01-home/07-expense-custom-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="add expense · labels and trip tagging 01-home/08-expense-labels-and-trip.png"
+          >
+            <a
+              class="preview"
+              href="01-home/08-expense-labels-and-trip.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/08-expense-labels-and-trip.png"
+                alt="Add expense · labels and trip tagging"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2450</small>
+              <h3>
+                <a
+                  href="01-home/08-expense-labels-and-trip.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Add expense · labels and trip tagging</a
+                >
+              </h3>
+              <code>08-expense-labels-and-trip.png</code
+              ><a
+                class="download"
+                href="01-home/08-expense-labels-and-trip.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="custom expense · equal split 01-home/09-expense-custom-equal.png"
+          >
+            <a
+              class="preview"
+              href="01-home/09-expense-custom-equal.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/09-expense-custom-equal.png"
+                alt="Custom expense · equal split"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3372</small>
+              <h3>
+                <a
+                  href="01-home/09-expense-custom-equal.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Custom expense · equal split</a
+                >
+              </h3>
+              <code>09-expense-custom-equal.png</code
+              ><a
+                class="download"
+                href="01-home/09-expense-custom-equal.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="custom expense · exact amounts 01-home/10-expense-custom-amounts.png"
+          >
+            <a
+              class="preview"
+              href="01-home/10-expense-custom-amounts.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/10-expense-custom-amounts.png"
+                alt="Custom expense · exact amounts"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3536</small>
+              <h3>
+                <a
+                  href="01-home/10-expense-custom-amounts.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Custom expense · exact amounts</a
+                >
+              </h3>
+              <code>10-expense-custom-amounts.png</code
+              ><a
+                class="download"
+                href="01-home/10-expense-custom-amounts.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="custom expense · percentages 01-home/11-expense-custom-percentages.png"
+          >
+            <a
+              class="preview"
+              href="01-home/11-expense-custom-percentages.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/11-expense-custom-percentages.png"
+                alt="Custom expense · percentages"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3536</small>
+              <h3>
+                <a
+                  href="01-home/11-expense-custom-percentages.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Custom expense · percentages</a
+                >
+              </h3>
+              <code>11-expense-custom-percentages.png</code
+              ><a
+                class="download"
+                href="01-home/11-expense-custom-percentages.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="custom expense · paying from savings 01-home/12-expense-household-fund.png"
+          >
+            <a
+              class="preview"
+              href="01-home/12-expense-household-fund.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/12-expense-household-fund.png"
+                alt="Custom expense · paying from savings"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3728</small>
+              <h3>
+                <a
+                  href="01-home/12-expense-household-fund.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Custom expense · paying from savings</a
+                >
+              </h3>
+              <code>12-expense-household-fund.png</code
+              ><a
+                class="download"
+                href="01-home/12-expense-household-fund.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="debt · person owes another person 01-home/13-add-debt-person.png"
+          >
+            <a
+              class="preview"
+              href="01-home/13-add-debt-person.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/13-add-debt-person.png"
+                alt="Debt · person owes another person"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1792</small>
+              <h3>
+                <a
+                  href="01-home/13-add-debt-person.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Debt · person owes another person</a
+                >
+              </h3>
+              <code>13-add-debt-person.png</code
+              ><a
+                class="download"
+                href="01-home/13-add-debt-person.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="debt · person owes the household 01-home/14-add-debt-household.png"
+          >
+            <a
+              class="preview"
+              href="01-home/14-add-debt-household.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/14-add-debt-household.png"
+                alt="Debt · person owes the household"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1792</small>
+              <h3>
+                <a
+                  href="01-home/14-add-debt-household.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Debt · person owes the household</a
+                >
+              </h3>
+              <code>14-add-debt-household.png</code
+              ><a
+                class="download"
+                href="01-home/14-add-debt-household.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · entries 01-home/15-history-entries.png"
+          >
+            <a
+              class="preview"
+              href="01-home/15-history-entries.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/15-history-entries.png"
+                alt="History · Entries"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1712</small>
+              <h3>
+                <a
+                  href="01-home/15-history-entries.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · Entries</a
+                >
+              </h3>
+              <code>15-history-entries.png</code
+              ><a
+                class="download"
+                href="01-home/15-history-entries.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · shared filters 01-home/16-history-filters.png"
+          >
+            <a
+              class="preview"
+              href="01-home/16-history-filters.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/16-history-filters.png"
+                alt="History · shared filters"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2796</small>
+              <h3>
+                <a
+                  href="01-home/16-history-filters.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · shared filters</a
+                >
+              </h3>
+              <code>16-history-filters.png</code
+              ><a
+                class="download"
+                href="01-home/16-history-filters.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · expense audit details 01-home/17-entry-details.png"
+          >
+            <a
+              class="preview"
+              href="01-home/17-entry-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/17-entry-details.png"
+                alt="History · expense audit details"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2116</small>
+              <h3>
+                <a
+                  href="01-home/17-entry-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · expense audit details</a
+                >
+              </h3>
+              <code>17-entry-details.png</code
+              ><a class="download" href="01-home/17-entry-details.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · correct an expense 01-home/18-correct-expense.png"
+          >
+            <a
+              class="preview"
+              href="01-home/18-correct-expense.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/18-correct-expense.png"
+                alt="History · correct an expense"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 5632</small>
+              <h3>
+                <a
+                  href="01-home/18-correct-expense.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · correct an expense</a
+                >
+              </h3>
+              <code>18-correct-expense.png</code
+              ><a
+                class="download"
+                href="01-home/18-correct-expense.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · reverse an entry 01-home/19-reverse-entry.png"
+          >
+            <a
+              class="preview"
+              href="01-home/19-reverse-entry.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/19-reverse-entry.png"
+                alt="History · reverse an entry"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2672</small>
+              <h3>
+                <a
+                  href="01-home/19-reverse-entry.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · reverse an entry</a
+                >
+              </h3>
+              <code>19-reverse-entry.png</code
+              ><a class="download" href="01-home/19-reverse-entry.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · spending by category 01-home/20-spending-by-category.png"
+          >
+            <a
+              class="preview"
+              href="01-home/20-spending-by-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/20-spending-by-category.png"
+                alt="History · Spending by category"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1966</small>
+              <h3>
+                <a
+                  href="01-home/20-spending-by-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · Spending by category</a
+                >
+              </h3>
+              <code>20-spending-by-category.png</code
+              ><a
+                class="download"
+                href="01-home/20-spending-by-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · funds and contributions 01-home/21-fund-activity.png"
+          >
+            <a
+              class="preview"
+              href="01-home/21-fund-activity.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/21-fund-activity.png"
+                alt="History · Funds and contributions"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1294</small>
+              <h3>
+                <a
+                  href="01-home/21-fund-activity.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · Funds and contributions</a
+                >
+              </h3>
+              <code>21-fund-activity.png</code
+              ><a class="download" href="01-home/21-fund-activity.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="funds · transfer with date 01-home/22-move-funds.png"
+          >
+            <a
+              class="preview"
+              href="01-home/22-move-funds.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/22-move-funds.png"
+                alt="Funds · transfer with date"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2828</small>
+              <h3>
+                <a
+                  href="01-home/22-move-funds.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Funds · transfer with date</a
+                >
+              </h3>
+              <code>22-move-funds.png</code
+              ><a class="download" href="01-home/22-move-funds.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="funds · withdraw outside tracked funds 01-home/23-withdraw-funds.png"
+          >
+            <a
+              class="preview"
+              href="01-home/23-withdraw-funds.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/23-withdraw-funds.png"
+                alt="Funds · withdraw outside tracked funds"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2940</small>
+              <h3>
+                <a
+                  href="01-home/23-withdraw-funds.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Funds · withdraw outside tracked funds</a
+                >
+              </h3>
+              <code>23-withdraw-funds.png</code
+              ><a class="download" href="01-home/23-withdraw-funds.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="history · date validation 01-home/24-invalid-history-range.png"
+          >
+            <a
+              class="preview"
+              href="01-home/24-invalid-history-range.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/24-invalid-history-range.png"
+                alt="History · date validation"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1942</small>
+              <h3>
+                <a
+                  href="01-home/24-invalid-history-range.png"
+                  target="_blank"
+                  rel="noopener"
+                  >History · date validation</a
+                >
+              </h3>
+              <code>24-invalid-history-range.png</code
+              ><a
+                class="download"
+                href="01-home/24-invalid-history-range.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · payment household account 01-home/25-picker-payment-account.png"
+          >
+            <a
+              class="preview"
+              href="01-home/25-picker-payment-account.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/25-picker-payment-account.png"
+                alt="Picker · payment household account"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="01-home/25-picker-payment-account.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · payment household account</a
+                >
+              </h3>
+              <code>25-picker-payment-account.png</code
+              ><a
+                class="download"
+                href="01-home/25-picker-payment-account.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · expense category 01-home/26-picker-expense-category.png"
+          >
+            <a
+              class="preview"
+              href="01-home/26-picker-expense-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/26-picker-expense-category.png"
+                alt="Picker · expense category"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 1288</small>
+              <h3>
+                <a
+                  href="01-home/26-picker-expense-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · expense category</a
+                >
+              </h3>
+              <code>26-picker-expense-category.png</code
+              ><a
+                class="download"
+                href="01-home/26-picker-expense-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · expense trip label 01-home/27-picker-trip-label.png"
+          >
+            <a
+              class="preview"
+              href="01-home/27-picker-trip-label.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/27-picker-trip-label.png"
+                alt="Picker · expense trip label"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 812</small>
+              <h3>
+                <a
+                  href="01-home/27-picker-trip-label.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · expense trip label</a
+                >
+              </h3>
+              <code>27-picker-trip-label.png</code
+              ><a
+                class="download"
+                href="01-home/27-picker-trip-label.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · custom expense payer 01-home/28-picker-expense-payer.png"
+          >
+            <a
+              class="preview"
+              href="01-home/28-picker-expense-payer.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/28-picker-expense-payer.png"
+                alt="Picker · custom expense payer"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="01-home/28-picker-expense-payer.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · custom expense payer</a
+                >
+              </h3>
+              <code>28-picker-expense-payer.png</code
+              ><a
+                class="download"
+                href="01-home/28-picker-expense-payer.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · personal or household funding 01-home/29-picker-expense-funding.png"
+          >
+            <a
+              class="preview"
+              href="01-home/29-picker-expense-funding.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/29-picker-expense-funding.png"
+                alt="Picker · personal or household funding"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="01-home/29-picker-expense-funding.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · personal or household funding</a
+                >
+              </h3>
+              <code>29-picker-expense-funding.png</code
+              ><a
+                class="download"
+                href="01-home/29-picker-expense-funding.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · split method 01-home/30-picker-split-method.png"
+          >
+            <a
+              class="preview"
+              href="01-home/30-picker-split-method.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/30-picker-split-method.png"
+                alt="Picker · split method"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="01-home/30-picker-split-method.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · split method</a
+                >
+              </h3>
+              <code>30-picker-split-method.png</code
+              ><a
+                class="download"
+                href="01-home/30-picker-split-method.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · operating or savings fund 01-home/31-picker-expense-fund.png"
+          >
+            <a
+              class="preview"
+              href="01-home/31-picker-expense-fund.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/31-picker-expense-fund.png"
+                alt="Picker · operating or savings fund"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="01-home/31-picker-expense-fund.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · operating or savings fund</a
+                >
+              </h3>
+              <code>31-picker-expense-fund.png</code
+              ><a
+                class="download"
+                href="01-home/31-picker-expense-fund.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · who owes 01-home/32-picker-debtor.png"
+          >
+            <a
+              class="preview"
+              href="01-home/32-picker-debtor.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/32-picker-debtor.png"
+                alt="Picker · who owes"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="01-home/32-picker-debtor.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · who owes</a
+                >
+              </h3>
+              <code>32-picker-debtor.png</code
+              ><a class="download" href="01-home/32-picker-debtor.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · who is owed 01-home/33-picker-creditor.png"
+          >
+            <a
+              class="preview"
+              href="01-home/33-picker-creditor.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/33-picker-creditor.png"
+                alt="Picker · who is owed"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="01-home/33-picker-creditor.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · who is owed</a
+                >
+              </h3>
+              <code>33-picker-creditor.png</code
+              ><a
+                class="download"
+                href="01-home/33-picker-creditor.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · history person / household 01-home/34-picker-history-person.png"
+          >
+            <a
+              class="preview"
+              href="01-home/34-picker-history-person.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/34-picker-history-person.png"
+                alt="Picker · History person / household"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 696</small>
+              <h3>
+                <a
+                  href="01-home/34-picker-history-person.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · History person / household</a
+                >
+              </h3>
+              <code>34-picker-history-person.png</code
+              ><a
+                class="download"
+                href="01-home/34-picker-history-person.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · history category 01-home/35-picker-history-category.png"
+          >
+            <a
+              class="preview"
+              href="01-home/35-picker-history-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/35-picker-history-category.png"
+                alt="Picker · History category"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 1288</small>
+              <h3>
+                <a
+                  href="01-home/35-picker-history-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · History category</a
+                >
+              </h3>
+              <code>35-picker-history-category.png</code
+              ><a
+                class="download"
+                href="01-home/35-picker-history-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · history label / trip 01-home/36-picker-history-label.png"
+          >
+            <a
+              class="preview"
+              href="01-home/36-picker-history-label.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/36-picker-history-label.png"
+                alt="Picker · History label / trip"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 1288</small>
+              <h3>
+                <a
+                  href="01-home/36-picker-history-label.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · History label / trip</a
+                >
+              </h3>
+              <code>36-picker-history-label.png</code
+              ><a
+                class="download"
+                href="01-home/36-picker-history-label.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · history traveler 01-home/37-picker-history-traveler.png"
+          >
+            <a
+              class="preview"
+              href="01-home/37-picker-history-traveler.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/37-picker-history-traveler.png"
+                alt="Picker · History traveler"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="01-home/37-picker-history-traveler.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · History traveler</a
+                >
+              </h3>
+              <code>37-picker-history-traveler.png</code
+              ><a
+                class="download"
+                href="01-home/37-picker-history-traveler.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · spending responsibility 01-home/38-picker-spending-scope.png"
+          >
+            <a
+              class="preview"
+              href="01-home/38-picker-spending-scope.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/38-picker-spending-scope.png"
+                alt="Picker · spending responsibility"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 696</small>
+              <h3>
+                <a
+                  href="01-home/38-picker-spending-scope.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · spending responsibility</a
+                >
+              </h3>
+              <code>38-picker-spending-scope.png</code
+              ><a
+                class="download"
+                href="01-home/38-picker-spending-scope.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · move from fund 01-home/39-picker-movement-from.png"
+          >
+            <a
+              class="preview"
+              href="01-home/39-picker-movement-from.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/39-picker-movement-from.png"
+                alt="Picker · move from fund"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="01-home/39-picker-movement-from.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · move from fund</a
+                >
+              </h3>
+              <code>39-picker-movement-from.png</code
+              ><a
+                class="download"
+                href="01-home/39-picker-movement-from.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · move to fund or outside 01-home/40-picker-movement-to.png"
+          >
+            <a
+              class="preview"
+              href="01-home/40-picker-movement-to.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="01-home/40-picker-movement-to.png"
+                alt="Picker · move to fund or outside"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="01-home/40-picker-movement-to.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · move to fund or outside</a
+                >
+              </h3>
+              <code>40-picker-movement-to.png</code
+              ><a
+                class="download"
+                href="01-home/40-picker-movement-to.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="02-monthly-plan">
+        <h2>Monthly plan <small>17 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="monthly plan · full overview 02-monthly-plan/01-overview.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/01-overview.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/01-overview.png"
+                alt="Monthly plan · full overview"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3816</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/01-overview.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Monthly plan · full overview</a
+                >
+              </h3>
+              <code>01-overview.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/01-overview.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · automatic payment details 02-monthly-plan/02-automatic-payment-details.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/02-automatic-payment-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/02-automatic-payment-details.png"
+                alt="Recurring expenses · automatic payment details"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 1706</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/02-automatic-payment-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · automatic payment details</a
+                >
+              </h3>
+              <code>02-automatic-payment-details.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/02-automatic-payment-details.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · new schedule 02-monthly-plan/03-add-recurring-expense.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/03-add-recurring-expense.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/03-add-recurring-expense.png"
+                alt="Recurring expenses · new schedule"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2516</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/03-add-recurring-expense.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · new schedule</a
+                >
+              </h3>
+              <code>03-add-recurring-expense.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/03-add-recurring-expense.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · custom category and final date 02-monthly-plan/04-recurring-end-date-and-custom-category.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/04-recurring-end-date-and-custom-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/04-recurring-end-date-and-custom-category.png"
+                alt="Recurring expenses · custom category and final date"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2866</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/04-recurring-end-date-and-custom-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · custom category and final date</a
+                >
+              </h3>
+              <code>04-recurring-end-date-and-custom-category.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/04-recurring-end-date-and-custom-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · manage menu 02-monthly-plan/05-recurring-manage-menu.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/05-recurring-manage-menu.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/05-recurring-manage-menu.png"
+                alt="Recurring expenses · Manage menu"
+            /></a>
+            <div class="caption">
+              <small>menu · 360 × 332</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/05-recurring-manage-menu.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · Manage menu</a
+                >
+              </h3>
+              <code>05-recurring-manage-menu.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/05-recurring-manage-menu.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · edit schedule 02-monthly-plan/06-edit-recurring-expense.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/06-edit-recurring-expense.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/06-edit-recurring-expense.png"
+                alt="Recurring expenses · edit schedule"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 1536</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/06-edit-recurring-expense.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · edit schedule</a
+                >
+              </h3>
+              <code>06-edit-recurring-expense.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/06-edit-recurring-expense.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · correct all months 02-monthly-plan/07-edit-all-months.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/07-edit-all-months.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/07-edit-all-months.png"
+                alt="Recurring expenses · correct all months"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 1536</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/07-edit-all-months.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · correct all months</a
+                >
+              </h3>
+              <code>07-edit-all-months.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/07-edit-all-months.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · other schedules and history 02-monthly-plan/08-other-schedules-and-history.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/08-other-schedules-and-history.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/08-other-schedules-and-history.png"
+                alt="Recurring expenses · other schedules and history"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 324</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/08-other-schedules-and-history.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · other schedules and history</a
+                >
+              </h3>
+              <code>08-other-schedules-and-history.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/08-other-schedules-and-history.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="funding rule · recurring costs and fixed savings 02-monthly-plan/09-fixed-funding-rule.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/09-fixed-funding-rule.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/09-fixed-funding-rule.png"
+                alt="Funding rule · recurring costs and fixed savings"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 274</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/09-fixed-funding-rule.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Funding rule · recurring costs and fixed savings</a
+                >
+              </h3>
+              <code>09-fixed-funding-rule.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/09-fixed-funding-rule.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="monthly plan · fixed savings 02-monthly-plan/10-fixed-savings.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/10-fixed-savings.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/10-fixed-savings.png"
+                alt="Monthly plan · fixed savings"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 346</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/10-fixed-savings.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Monthly plan · fixed savings</a
+                >
+              </h3>
+              <code>10-fixed-savings.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/10-fixed-savings.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="funding rule · income percentages 02-monthly-plan/11-income-percentage-rule.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/11-income-percentage-rule.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/11-income-percentage-rule.png"
+                alt="Funding rule · income percentages"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 794</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/11-income-percentage-rule.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Funding rule · income percentages</a
+                >
+              </h3>
+              <code>11-income-percentage-rule.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/11-income-percentage-rule.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="monthly plan · contribution summary 02-monthly-plan/12-monthly-contributions.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/12-monthly-contributions.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/12-monthly-contributions.png"
+                alt="Monthly plan · contribution summary"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 836</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/12-monthly-contributions.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Monthly plan · contribution summary</a
+                >
+              </h3>
+              <code>12-monthly-contributions.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/12-monthly-contributions.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="recurring expenses · archive confirmation 02-monthly-plan/13-archive-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/13-archive-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/13-archive-confirmation.png"
+                alt="Recurring expenses · archive confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 548</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/13-archive-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Recurring expenses · archive confirmation</a
+                >
+              </h3>
+              <code>13-archive-confirmation.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/13-archive-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · recurring category 02-monthly-plan/14-picker-category.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/14-picker-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/14-picker-category.png"
+                alt="Picker · recurring category"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 1044</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/14-picker-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · recurring category</a
+                >
+              </h3>
+              <code>14-picker-category.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/14-picker-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · payment duration 02-monthly-plan/15-picker-duration.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/15-picker-duration.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/15-picker-duration.png"
+                alt="Picker · payment duration"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/15-picker-duration.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · payment duration</a
+                >
+              </h3>
+              <code>15-picker-duration.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/15-picker-duration.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · recurring edit scope 02-monthly-plan/16-picker-edit-scope.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/16-picker-edit-scope.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/16-picker-edit-scope.png"
+                alt="Picker · recurring edit scope"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/16-picker-edit-scope.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · recurring edit scope</a
+                >
+              </h3>
+              <code>16-picker-edit-scope.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/16-picker-edit-scope.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · contribution method 02-monthly-plan/17-picker-contribution-method.png"
+          >
+            <a
+              class="preview"
+              href="02-monthly-plan/17-picker-contribution-method.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="02-monthly-plan/17-picker-contribution-method.png"
+                alt="Picker · contribution method"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="02-monthly-plan/17-picker-contribution-method.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · contribution method</a
+                >
+              </h3>
+              <code>17-picker-contribution-method.png</code
+              ><a
+                class="download"
+                href="02-monthly-plan/17-picker-contribution-method.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="03-charts">
+        <h2>Charts <small>9 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="charts · expense bars 03-charts/01-expenses-bars.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/01-expenses-bars.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/01-expenses-bars.png"
+                alt="Charts · expense bars"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2080</small>
+              <h3>
+                <a
+                  href="03-charts/01-expenses-bars.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · expense bars</a
+                >
+              </h3>
+              <code>01-expenses-bars.png</code
+              ><a
+                class="download"
+                href="03-charts/01-expenses-bars.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · expense line 03-charts/02-expenses-line.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/02-expenses-line.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/02-expenses-line.png"
+                alt="Charts · expense line"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2080</small>
+              <h3>
+                <a
+                  href="03-charts/02-expenses-line.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · expense line</a
+                >
+              </h3>
+              <code>02-expenses-line.png</code
+              ><a
+                class="download"
+                href="03-charts/02-expenses-line.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · operating balance and targets 03-charts/03-operating-funds.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/03-operating-funds.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/03-operating-funds.png"
+                alt="Charts · operating balance and targets"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2244</small>
+              <h3>
+                <a
+                  href="03-charts/03-operating-funds.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · operating balance and targets</a
+                >
+              </h3>
+              <code>03-operating-funds.png</code
+              ><a
+                class="download"
+                href="03-charts/03-operating-funds.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · savings balance and targets 03-charts/04-savings-funds.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/04-savings-funds.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/04-savings-funds.png"
+                alt="Charts · savings balance and targets"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2244</small>
+              <h3>
+                <a
+                  href="03-charts/04-savings-funds.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · savings balance and targets</a
+                >
+              </h3>
+              <code>04-savings-funds.png</code
+              ><a
+                class="download"
+                href="03-charts/04-savings-funds.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · date range, category, grid and scale 03-charts/05-advanced-options.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/05-advanced-options.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/05-advanced-options.png"
+                alt="Charts · date range, category, grid and scale"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2980</small>
+              <h3>
+                <a
+                  href="03-charts/05-advanced-options.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · date range, category, grid and scale</a
+                >
+              </h3>
+              <code>05-advanced-options.png</code
+              ><a
+                class="download"
+                href="03-charts/05-advanced-options.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · underlying values 03-charts/06-values-table.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/06-values-table.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/06-values-table.png"
+                alt="Charts · underlying values"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 4808</small>
+              <h3>
+                <a
+                  href="03-charts/06-values-table.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · underlying values</a
+                >
+              </h3>
+              <code>06-values-table.png</code
+              ><a class="download" href="03-charts/06-values-table.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="charts · invalid date range 03-charts/07-invalid-date-range.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/07-invalid-date-range.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/07-invalid-date-range.png"
+                alt="Charts · invalid date range"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3260</small>
+              <h3>
+                <a
+                  href="03-charts/07-invalid-date-range.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Charts · invalid date range</a
+                >
+              </h3>
+              <code>07-invalid-date-range.png</code
+              ><a
+                class="download"
+                href="03-charts/07-invalid-date-range.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · chart series 03-charts/08-picker-series.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/08-picker-series.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/08-picker-series.png"
+                alt="Picker · chart series"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="03-charts/08-picker-series.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · chart series</a
+                >
+              </h3>
+              <code>08-picker-series.png</code
+              ><a
+                class="download"
+                href="03-charts/08-picker-series.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · chart expense category 03-charts/09-picker-category.png"
+          >
+            <a
+              class="preview"
+              href="03-charts/09-picker-category.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="03-charts/09-picker-category.png"
+                alt="Picker · chart expense category"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 1288</small>
+              <h3>
+                <a
+                  href="03-charts/09-picker-category.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · chart expense category</a
+                >
+              </h3>
+              <code>09-picker-category.png</code
+              ><a
+                class="download"
+                href="03-charts/09-picker-category.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="04-invest">
+        <h2>Invest <small>5 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="invest · full overview 04-invest/01-overview.png"
+          >
+            <a
+              class="preview"
+              href="04-invest/01-overview.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="04-invest/01-overview.png"
+                alt="Invest · full overview"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3464</small>
+              <h3>
+                <a
+                  href="04-invest/01-overview.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Invest · full overview</a
+                >
+              </h3>
+              <code>01-overview.png</code
+              ><a class="download" href="04-invest/01-overview.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="invest · net annual income 04-invest/02-net-annual-income.png"
+          >
+            <a
+              class="preview"
+              href="04-invest/02-net-annual-income.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="04-invest/02-net-annual-income.png"
+                alt="Invest · net annual income"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 836</small>
+              <h3>
+                <a
+                  href="04-invest/02-net-annual-income.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Invest · net annual income</a
+                >
+              </h3>
+              <code>02-net-annual-income.png</code
+              ><a
+                class="download"
+                href="04-invest/02-net-annual-income.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="invest · home affordability results 04-invest/03-home-affordability.png"
+          >
+            <a
+              class="preview"
+              href="04-invest/03-home-affordability.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="04-invest/03-home-affordability.png"
+                alt="Invest · home affordability results"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 1986</small>
+              <h3>
+                <a
+                  href="04-invest/03-home-affordability.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Invest · home affordability results</a
+                >
+              </h3>
+              <code>03-home-affordability.png</code
+              ><a
+                class="download"
+                href="04-invest/03-home-affordability.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="invest · loan, rates and purchase assumptions 04-invest/04-edit-assumptions.png"
+          >
+            <a
+              class="preview"
+              href="04-invest/04-edit-assumptions.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="04-invest/04-edit-assumptions.png"
+                alt="Invest · loan, rates and purchase assumptions"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3606</small>
+              <h3>
+                <a
+                  href="04-invest/04-edit-assumptions.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Invest · loan, rates and purchase assumptions</a
+                >
+              </h3>
+              <code>04-edit-assumptions.png</code
+              ><a
+                class="download"
+                href="04-invest/04-edit-assumptions.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="invest · calculation details 04-invest/05-calculation-details.png"
+          >
+            <a
+              class="preview"
+              href="04-invest/05-calculation-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="04-invest/05-calculation-details.png"
+                alt="Invest · calculation details"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2556</small>
+              <h3>
+                <a
+                  href="04-invest/05-calculation-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Invest · calculation details</a
+                >
+              </h3>
+              <code>05-calculation-details.png</code
+              ><a
+                class="download"
+                href="04-invest/05-calculation-details.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="05-travel">
+        <h2>Travel <small>19 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="travel · full overview 05-travel/01-overview.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/01-overview.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/01-overview.png"
+                alt="Travel · full overview"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 3034</small>
+              <h3>
+                <a
+                  href="05-travel/01-overview.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · full overview</a
+                >
+              </h3>
+              <code>01-overview.png</code
+              ><a class="download" href="05-travel/01-overview.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · planned trip card 05-travel/02-trip-card.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/02-trip-card.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/02-trip-card.png"
+                alt="Travel · planned trip card"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 690</small>
+              <h3>
+                <a
+                  href="05-travel/02-trip-card.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · planned trip card</a
+                >
+              </h3>
+              <code>02-trip-card.png</code
+              ><a class="download" href="05-travel/02-trip-card.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · trip budget details 05-travel/03-trip-budget-details.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/03-trip-budget-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/03-trip-budget-details.png"
+                alt="Travel · trip budget details"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 1624</small>
+              <h3>
+                <a
+                  href="05-travel/03-trip-budget-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · trip budget details</a
+                >
+              </h3>
+              <code>03-trip-budget-details.png</code
+              ><a
+                class="download"
+                href="05-travel/03-trip-budget-details.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · set aside savings 05-travel/04-set-aside-savings.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/04-set-aside-savings.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/04-set-aside-savings.png"
+                alt="Travel · set aside savings"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 634</small>
+              <h3>
+                <a
+                  href="05-travel/04-set-aside-savings.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · set aside savings</a
+                >
+              </h3>
+              <code>04-set-aside-savings.png</code
+              ><a
+                class="download"
+                href="05-travel/04-set-aside-savings.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · new trip and round-trip pricing 05-travel/05-new-trip.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/05-new-trip.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/05-new-trip.png"
+                alt="Travel · new trip and round-trip pricing"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2834</small>
+              <h3>
+                <a
+                  href="05-travel/05-new-trip.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · new trip and round-trip pricing</a
+                >
+              </h3>
+              <code>05-new-trip.png</code
+              ><a class="download" href="05-travel/05-new-trip.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · separate outbound and return flights 05-travel/06-separate-flights.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/06-separate-flights.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/06-separate-flights.png"
+                alt="Travel · separate outbound and return flights"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2874</small>
+              <h3>
+                <a
+                  href="05-travel/06-separate-flights.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · separate outbound and return flights</a
+                >
+              </h3>
+              <code>06-separate-flights.png</code
+              ><a
+                class="download"
+                href="05-travel/06-separate-flights.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · field explanations and shared costs 05-travel/07-trip-field-details.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/07-trip-field-details.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/07-trip-field-details.png"
+                alt="Travel · field explanations and shared costs"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 4244</small>
+              <h3>
+                <a
+                  href="05-travel/07-trip-field-details.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · field explanations and shared costs</a
+                >
+              </h3>
+              <code>07-trip-field-details.png</code
+              ><a
+                class="download"
+                href="05-travel/07-trip-field-details.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · destination picture controls 05-travel/08-destination-picture.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/08-destination-picture.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/08-destination-picture.png"
+                alt="Travel · destination picture controls"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3128</small>
+              <h3>
+                <a
+                  href="05-travel/08-destination-picture.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · destination picture controls</a
+                >
+              </h3>
+              <code>08-destination-picture.png</code
+              ><a
+                class="download"
+                href="05-travel/08-destination-picture.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · solo traveler 05-travel/09-solo-traveler.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/09-solo-traveler.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/09-solo-traveler.png"
+                alt="Travel · solo traveler"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3128</small>
+              <h3>
+                <a
+                  href="05-travel/09-solo-traveler.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · solo traveler</a
+                >
+              </h3>
+              <code>09-solo-traveler.png</code
+              ><a
+                class="download"
+                href="05-travel/09-solo-traveler.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · edit an existing trip 05-travel/10-edit-trip.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/10-edit-trip.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/10-edit-trip.png"
+                alt="Travel · edit an existing trip"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 2742</small>
+              <h3>
+                <a
+                  href="05-travel/10-edit-trip.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · edit an existing trip</a
+                >
+              </h3>
+              <code>10-edit-trip.png</code
+              ><a class="download" href="05-travel/10-edit-trip.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · archived trips 05-travel/11-archived-trips.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/11-archived-trips.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/11-archived-trips.png"
+                alt="Travel · archived trips"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 328</small>
+              <h3>
+                <a
+                  href="05-travel/11-archived-trips.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · archived trips</a
+                >
+              </h3>
+              <code>11-archived-trips.png</code
+              ><a
+                class="download"
+                href="05-travel/11-archived-trips.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel history · total and completed trip counts 05-travel/12-history-trip-counts.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/12-history-trip-counts.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/12-history-trip-counts.png"
+                alt="Travel history · total and completed trip counts"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1076</small>
+              <h3>
+                <a
+                  href="05-travel/12-history-trip-counts.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel history · total and completed trip counts</a
+                >
+              </h3>
+              <code>12-history-trip-counts.png</code
+              ><a
+                class="download"
+                href="05-travel/12-history-trip-counts.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel history · money spent 05-travel/13-history-money-spent.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/13-history-money-spent.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/13-history-money-spent.png"
+                alt="Travel history · money spent"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1076</small>
+              <h3>
+                <a
+                  href="05-travel/13-history-money-spent.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel history · money spent</a
+                >
+              </h3>
+              <code>13-history-money-spent.png</code
+              ><a
+                class="download"
+                href="05-travel/13-history-money-spent.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel history · explanation 05-travel/14-history-explanation.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/14-history-explanation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/14-history-explanation.png"
+                alt="Travel history · explanation"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 1612</small>
+              <h3>
+                <a
+                  href="05-travel/14-history-explanation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel history · explanation</a
+                >
+              </h3>
+              <code>14-history-explanation.png</code
+              ><a
+                class="download"
+                href="05-travel/14-history-explanation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="travel · archive confirmation 05-travel/15-archive-trip-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/15-archive-trip-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/15-archive-trip-confirmation.png"
+                alt="Travel · archive confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 500</small>
+              <h3>
+                <a
+                  href="05-travel/15-archive-trip-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Travel · archive confirmation</a
+                >
+              </h3>
+              <code>15-archive-trip-confirmation.png</code
+              ><a
+                class="download"
+                href="05-travel/15-archive-trip-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · hotel price covers 05-travel/16-picker-hotel-price.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/16-picker-hotel-price.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/16-picker-hotel-price.png"
+                alt="Picker · hotel price covers"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="05-travel/16-picker-hotel-price.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · hotel price covers</a
+                >
+              </h3>
+              <code>16-picker-hotel-price.png</code
+              ><a
+                class="download"
+                href="05-travel/16-picker-hotel-price.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · other expenses cover 05-travel/17-picker-other-costs.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/17-picker-other-costs.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/17-picker-other-costs.png"
+                alt="Picker · other expenses cover"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="05-travel/17-picker-other-costs.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · other expenses cover</a
+                >
+              </h3>
+              <code>17-picker-other-costs.png</code
+              ><a
+                class="download"
+                href="05-travel/17-picker-other-costs.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · travel contingency method 05-travel/18-picker-contingency.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/18-picker-contingency.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/18-picker-contingency.png"
+                alt="Picker · travel contingency method"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="05-travel/18-picker-contingency.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · travel contingency method</a
+                >
+              </h3>
+              <code>18-picker-contingency.png</code
+              ><a
+                class="download"
+                href="05-travel/18-picker-contingency.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · travel history measure 05-travel/19-picker-history-measure.png"
+          >
+            <a
+              class="preview"
+              href="05-travel/19-picker-history-measure.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="05-travel/19-picker-history-measure.png"
+                alt="Picker · travel history measure"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 464</small>
+              <h3>
+                <a
+                  href="05-travel/19-picker-history-measure.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · travel history measure</a
+                >
+              </h3>
+              <code>19-picker-history-measure.png</code
+              ><a
+                class="download"
+                href="05-travel/19-picker-history-measure.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="06-settings">
+        <h2>Settings <small>17 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="settings · household 06-settings/01-household.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/01-household.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/01-household.png"
+                alt="Settings · Household"
+            /></a>
+            <div class="caption">
+              <small>section · 780 × 2606</small>
+              <h3>
+                <a
+                  href="06-settings/01-household.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · Household</a
+                >
+              </h3>
+              <code>01-household.png</code
+              ><a class="download" href="06-settings/01-household.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · remove test activity 06-settings/02-remove-test-activity.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/02-remove-test-activity.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/02-remove-test-activity.png"
+                alt="Settings · remove test activity"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 676</small>
+              <h3>
+                <a
+                  href="06-settings/02-remove-test-activity.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · remove test activity</a
+                >
+              </h3>
+              <code>02-remove-test-activity.png</code
+              ><a
+                class="download"
+                href="06-settings/02-remove-test-activity.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · start fresh 06-settings/03-start-fresh.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/03-start-fresh.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/03-start-fresh.png"
+                alt="Settings · start fresh"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 930</small>
+              <h3>
+                <a
+                  href="06-settings/03-start-fresh.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · start fresh</a
+                >
+              </h3>
+              <code>03-start-fresh.png</code
+              ><a
+                class="download"
+                href="06-settings/03-start-fresh.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · saved fresh-start backups 06-settings/04-fresh-start-backups.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/04-fresh-start-backups.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/04-fresh-start-backups.png"
+                alt="Settings · saved fresh-start backups"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 1106</small>
+              <h3>
+                <a
+                  href="06-settings/04-fresh-start-backups.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · saved fresh-start backups</a
+                >
+              </h3>
+              <code>04-fresh-start-backups.png</code
+              ><a
+                class="download"
+                href="06-settings/04-fresh-start-backups.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · preserved manual targets 06-settings/05-earlier-manual-targets.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/05-earlier-manual-targets.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/05-earlier-manual-targets.png"
+                alt="Settings · preserved manual targets"
+            /></a>
+            <div class="caption">
+              <small>section · 640 × 318</small>
+              <h3>
+                <a
+                  href="06-settings/05-earlier-manual-targets.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · preserved manual targets</a
+                >
+              </h3>
+              <code>05-earlier-manual-targets.png</code
+              ><a
+                class="download"
+                href="06-settings/05-earlier-manual-targets.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · appearance 06-settings/06-appearance.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/06-appearance.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/06-appearance.png"
+                alt="Settings · Appearance"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3016</small>
+              <h3>
+                <a
+                  href="06-settings/06-appearance.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · Appearance</a
+                >
+              </h3>
+              <code>06-appearance.png</code
+              ><a class="download" href="06-settings/06-appearance.png" download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · custom palette 06-settings/07-custom-palette.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/07-custom-palette.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/07-custom-palette.png"
+                alt="Settings · custom palette"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3598</small>
+              <h3>
+                <a
+                  href="06-settings/07-custom-palette.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · custom palette</a
+                >
+              </h3>
+              <code>07-custom-palette.png</code
+              ><a
+                class="download"
+                href="06-settings/07-custom-palette.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · custom operating and savings colors 06-settings/08-custom-bar-colors.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/08-custom-bar-colors.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/08-custom-bar-colors.png"
+                alt="Settings · custom operating and savings colors"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 4058</small>
+              <h3>
+                <a
+                  href="06-settings/08-custom-bar-colors.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · custom operating and savings colors</a
+                >
+              </h3>
+              <code>08-custom-bar-colors.png</code
+              ><a
+                class="download"
+                href="06-settings/08-custom-bar-colors.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · custom category chart colors 06-settings/09-custom-chart-colors.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/09-custom-chart-colors.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/09-custom-chart-colors.png"
+                alt="Settings · custom category chart colors"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 4134</small>
+              <h3>
+                <a
+                  href="06-settings/09-custom-chart-colors.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · custom category chart colors</a
+                >
+              </h3>
+              <code>09-custom-chart-colors.png</code
+              ><a
+                class="download"
+                href="06-settings/09-custom-chart-colors.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · light theme example 06-settings/10-light-theme.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/10-light-theme.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/10-light-theme.png"
+                alt="Settings · light theme example"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 3016</small>
+              <h3>
+                <a
+                  href="06-settings/10-light-theme.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · light theme example</a
+                >
+              </h3>
+              <code>10-light-theme.png</code
+              ><a
+                class="download"
+                href="06-settings/10-light-theme.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · sync and backups, disconnected 06-settings/11-sync-disconnected.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/11-sync-disconnected.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/11-sync-disconnected.png"
+                alt="Settings · Sync and backups, disconnected"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 832</small>
+              <h3>
+                <a
+                  href="06-settings/11-sync-disconnected.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · Sync and backups, disconnected</a
+                >
+              </h3>
+              <code>11-sync-disconnected.png</code
+              ><a
+                class="download"
+                href="06-settings/11-sync-disconnected.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · connected sync controls (simulated) 06-settings/12-sync-connected.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/12-sync-connected.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/12-sync-connected.png"
+                alt="Settings · connected sync controls (simulated)"
+            /></a>
+            <div class="caption">
+              <small>section · 716 × 752</small>
+              <h3>
+                <a
+                  href="06-settings/12-sync-connected.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · connected sync controls (simulated)</a
+                >
+              </h3>
+              <code>12-sync-connected.png</code
+              ><a
+                class="download"
+                href="06-settings/12-sync-connected.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · recover from github confirmation 06-settings/13-recover-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/13-recover-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/13-recover-confirmation.png"
+                alt="Settings · recover from GitHub confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 548</small>
+              <h3>
+                <a
+                  href="06-settings/13-recover-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · recover from GitHub confirmation</a
+                >
+              </h3>
+              <code>13-recover-confirmation.png</code
+              ><a
+                class="download"
+                href="06-settings/13-recover-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="settings · fresh start confirmation 06-settings/14-fresh-start-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/14-fresh-start-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/14-fresh-start-confirmation.png"
+                alt="Settings · fresh start confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 690</small>
+              <h3>
+                <a
+                  href="06-settings/14-fresh-start-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Settings · fresh start confirmation</a
+                >
+              </h3>
+              <code>14-fresh-start-confirmation.png</code
+              ><a
+                class="download"
+                href="06-settings/14-fresh-start-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · device identity 06-settings/15-picker-identity.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/15-picker-identity.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/15-picker-identity.png"
+                alt="Picker · device identity"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="06-settings/15-picker-identity.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · device identity</a
+                >
+              </h3>
+              <code>15-picker-identity.png</code
+              ><a
+                class="download"
+                href="06-settings/15-picker-identity.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · light, dark or device theme 06-settings/16-picker-theme.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/16-picker-theme.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/16-picker-theme.png"
+                alt="Picker · light, dark or device theme"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 580</small>
+              <h3>
+                <a
+                  href="06-settings/16-picker-theme.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · light, dark or device theme</a
+                >
+              </h3>
+              <code>16-picker-theme.png</code
+              ><a
+                class="download"
+                href="06-settings/16-picker-theme.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="picker · progress bar effect 06-settings/17-picker-bar-effect.png"
+          >
+            <a
+              class="preview"
+              href="06-settings/17-picker-bar-effect.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="06-settings/17-picker-bar-effect.png"
+                alt="Picker · progress bar effect"
+            /></a>
+            <div class="caption">
+              <small>picker · 780 × 812</small>
+              <h3>
+                <a
+                  href="06-settings/17-picker-bar-effect.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Picker · progress bar effect</a
+                >
+              </h3>
+              <code>17-picker-bar-effect.png</code
+              ><a
+                class="download"
+                href="06-settings/17-picker-bar-effect.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="07-shared">
+        <h2>Shared dialogs <small>4 PNGs</small></h2>
+        <div class="grid">
+          <article
+            class="card"
+            data-search="shared · discard unfinished work 07-shared/01-discard-changes.png"
+          >
+            <a
+              class="preview"
+              href="07-shared/01-discard-changes.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="07-shared/01-discard-changes.png"
+                alt="Shared · discard unfinished work"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 452</small>
+              <h3>
+                <a
+                  href="07-shared/01-discard-changes.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Shared · discard unfinished work</a
+                >
+              </h3>
+              <code>01-discard-changes.png</code
+              ><a
+                class="download"
+                href="07-shared/01-discard-changes.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="shared · destructive delete confirmation 07-shared/02-delete-recurring-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="07-shared/02-delete-recurring-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="07-shared/02-delete-recurring-confirmation.png"
+                alt="Shared · destructive delete confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 596</small>
+              <h3>
+                <a
+                  href="07-shared/02-delete-recurring-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Shared · destructive delete confirmation</a
+                >
+              </h3>
+              <code>02-delete-recurring-confirmation.png</code
+              ><a
+                class="download"
+                href="07-shared/02-delete-recurring-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="shared · remove test data confirmation 07-shared/03-delete-test-activity-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="07-shared/03-delete-test-activity-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="07-shared/03-delete-test-activity-confirmation.png"
+                alt="Shared · remove test data confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 690</small>
+              <h3>
+                <a
+                  href="07-shared/03-delete-test-activity-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Shared · remove test data confirmation</a
+                >
+              </h3>
+              <code>03-delete-test-activity-confirmation.png</code
+              ><a
+                class="download"
+                href="07-shared/03-delete-test-activity-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+          <article
+            class="card"
+            data-search="shared · retract a transfer confirmation 07-shared/04-retract-funding-confirmation.png"
+          >
+            <a
+              class="preview"
+              href="07-shared/04-retract-funding-confirmation.png"
+              target="_blank"
+              rel="noopener"
+              ><img
+                loading="lazy"
+                src="07-shared/04-retract-funding-confirmation.png"
+                alt="Shared · retract a transfer confirmation"
+            /></a>
+            <div class="caption">
+              <small>dialog · 780 × 500</small>
+              <h3>
+                <a
+                  href="07-shared/04-retract-funding-confirmation.png"
+                  target="_blank"
+                  rel="noopener"
+                  >Shared · retract a transfer confirmation</a
+                >
+              </h3>
+              <code>04-retract-funding-confirmation.png</code
+              ><a
+                class="download"
+                href="07-shared/04-retract-funding-confirmation.png"
+                download
+                >Download PNG</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Source: family-app commit 200714f. Captured references are not approved
+      redesigns. Everything in this index works locally, without a connection.
+    </footer>
+    <script>
+      const search = document.querySelector('#search');
+      const cards = [...document.querySelectorAll('.card')];
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        for (const card of cards)
+          card.hidden = !card.dataset.search.includes(query);
+        for (const section of document.querySelectorAll('main>section'))
+          section.hidden = ![...section.querySelectorAll('.card')].some(
+            (card) => !card.hidden,
+          );
+        const n = cards.filter((card) => !card.hidden).length;
+        document.querySelector('#result').textContent =
+          n + ' of ' + cards.length + ' PNGs';
+      });
+    </script>
+  </body>
+</html>

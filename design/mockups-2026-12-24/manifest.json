@@ -1,0 +1,1017 @@
+{
+  "capturedAt": "2026-12-24",
+  "sourceCommit": "200714f",
+  "cssWidth": 390,
+  "pixelRatio": 2,
+  "fictionalData": true,
+  "records": [
+    {
+      "folder": "01-home",
+      "name": "01-overview",
+      "title": "Home \u00b7 full overview",
+      "path": "01-home/01-overview.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1954
+    },
+    {
+      "folder": "01-home",
+      "name": "02-balance-details",
+      "title": "Home \u00b7 your balance details",
+      "path": "01-home/02-balance-details.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 908
+    },
+    {
+      "folder": "01-home",
+      "name": "03-settle-up-suggestions",
+      "title": "Settle up \u00b7 suggested payments",
+      "path": "01-home/03-settle-up-suggestions.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 1316
+    },
+    {
+      "folder": "01-home",
+      "name": "04-record-payment",
+      "title": "Settle up \u00b7 record a payment",
+      "path": "01-home/04-record-payment.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 1390
+    },
+    {
+      "folder": "01-home",
+      "name": "05-payment-household-account",
+      "title": "Settle up \u00b7 household account",
+      "path": "01-home/05-payment-household-account.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 1808
+    },
+    {
+      "folder": "01-home",
+      "name": "06-add-expense-quick",
+      "title": "Add expense \u00b7 quick entry",
+      "path": "01-home/06-add-expense-quick.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2090
+    },
+    {
+      "folder": "01-home",
+      "name": "07-expense-custom-category",
+      "title": "Add expense \u00b7 custom category",
+      "path": "01-home/07-expense-custom-category.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2268
+    },
+    {
+      "folder": "01-home",
+      "name": "08-expense-labels-and-trip",
+      "title": "Add expense \u00b7 labels and trip tagging",
+      "path": "01-home/08-expense-labels-and-trip.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2450
+    },
+    {
+      "folder": "01-home",
+      "name": "09-expense-custom-equal",
+      "title": "Custom expense \u00b7 equal split",
+      "path": "01-home/09-expense-custom-equal.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3372
+    },
+    {
+      "folder": "01-home",
+      "name": "10-expense-custom-amounts",
+      "title": "Custom expense \u00b7 exact amounts",
+      "path": "01-home/10-expense-custom-amounts.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3536
+    },
+    {
+      "folder": "01-home",
+      "name": "11-expense-custom-percentages",
+      "title": "Custom expense \u00b7 percentages",
+      "path": "01-home/11-expense-custom-percentages.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3536
+    },
+    {
+      "folder": "01-home",
+      "name": "12-expense-household-fund",
+      "title": "Custom expense \u00b7 paying from savings",
+      "path": "01-home/12-expense-household-fund.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3728
+    },
+    {
+      "folder": "01-home",
+      "name": "13-add-debt-person",
+      "title": "Debt \u00b7 person owes another person",
+      "path": "01-home/13-add-debt-person.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1792
+    },
+    {
+      "folder": "01-home",
+      "name": "14-add-debt-household",
+      "title": "Debt \u00b7 person owes the household",
+      "path": "01-home/14-add-debt-household.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1792
+    },
+    {
+      "folder": "01-home",
+      "name": "15-history-entries",
+      "title": "History \u00b7 Entries",
+      "path": "01-home/15-history-entries.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1712
+    },
+    {
+      "folder": "01-home",
+      "name": "16-history-filters",
+      "title": "History \u00b7 shared filters",
+      "path": "01-home/16-history-filters.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2796
+    },
+    {
+      "folder": "01-home",
+      "name": "17-entry-details",
+      "title": "History \u00b7 expense audit details",
+      "path": "01-home/17-entry-details.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2116
+    },
+    {
+      "folder": "01-home",
+      "name": "18-correct-expense",
+      "title": "History \u00b7 correct an expense",
+      "path": "01-home/18-correct-expense.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 5632
+    },
+    {
+      "folder": "01-home",
+      "name": "19-reverse-entry",
+      "title": "History \u00b7 reverse an entry",
+      "path": "01-home/19-reverse-entry.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2672
+    },
+    {
+      "folder": "01-home",
+      "name": "20-spending-by-category",
+      "title": "History \u00b7 Spending by category",
+      "path": "01-home/20-spending-by-category.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1966
+    },
+    {
+      "folder": "01-home",
+      "name": "21-fund-activity",
+      "title": "History \u00b7 Funds and contributions",
+      "path": "01-home/21-fund-activity.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1294
+    },
+    {
+      "folder": "01-home",
+      "name": "22-move-funds",
+      "title": "Funds \u00b7 transfer with date",
+      "path": "01-home/22-move-funds.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2828
+    },
+    {
+      "folder": "01-home",
+      "name": "23-withdraw-funds",
+      "title": "Funds \u00b7 withdraw outside tracked funds",
+      "path": "01-home/23-withdraw-funds.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2940
+    },
+    {
+      "folder": "01-home",
+      "name": "24-invalid-history-range",
+      "title": "History \u00b7 date validation",
+      "path": "01-home/24-invalid-history-range.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1942
+    },
+    {
+      "folder": "01-home",
+      "name": "25-picker-payment-account",
+      "title": "Picker \u00b7 payment household account",
+      "path": "01-home/25-picker-payment-account.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "01-home",
+      "name": "26-picker-expense-category",
+      "title": "Picker \u00b7 expense category",
+      "path": "01-home/26-picker-expense-category.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 1288
+    },
+    {
+      "folder": "01-home",
+      "name": "27-picker-trip-label",
+      "title": "Picker \u00b7 expense trip label",
+      "path": "01-home/27-picker-trip-label.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 812
+    },
+    {
+      "folder": "01-home",
+      "name": "28-picker-expense-payer",
+      "title": "Picker \u00b7 custom expense payer",
+      "path": "01-home/28-picker-expense-payer.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "01-home",
+      "name": "29-picker-expense-funding",
+      "title": "Picker \u00b7 personal or household funding",
+      "path": "01-home/29-picker-expense-funding.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "01-home",
+      "name": "30-picker-split-method",
+      "title": "Picker \u00b7 split method",
+      "path": "01-home/30-picker-split-method.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "01-home",
+      "name": "31-picker-expense-fund",
+      "title": "Picker \u00b7 operating or savings fund",
+      "path": "01-home/31-picker-expense-fund.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "01-home",
+      "name": "32-picker-debtor",
+      "title": "Picker \u00b7 who owes",
+      "path": "01-home/32-picker-debtor.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "01-home",
+      "name": "33-picker-creditor",
+      "title": "Picker \u00b7 who is owed",
+      "path": "01-home/33-picker-creditor.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "01-home",
+      "name": "34-picker-history-person",
+      "title": "Picker \u00b7 History person / household",
+      "path": "01-home/34-picker-history-person.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 696
+    },
+    {
+      "folder": "01-home",
+      "name": "35-picker-history-category",
+      "title": "Picker \u00b7 History category",
+      "path": "01-home/35-picker-history-category.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 1288
+    },
+    {
+      "folder": "01-home",
+      "name": "36-picker-history-label",
+      "title": "Picker \u00b7 History label / trip",
+      "path": "01-home/36-picker-history-label.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 1288
+    },
+    {
+      "folder": "01-home",
+      "name": "37-picker-history-traveler",
+      "title": "Picker \u00b7 History traveler",
+      "path": "01-home/37-picker-history-traveler.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "01-home",
+      "name": "38-picker-spending-scope",
+      "title": "Picker \u00b7 spending responsibility",
+      "path": "01-home/38-picker-spending-scope.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 696
+    },
+    {
+      "folder": "01-home",
+      "name": "39-picker-movement-from",
+      "title": "Picker \u00b7 move from fund",
+      "path": "01-home/39-picker-movement-from.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "01-home",
+      "name": "40-picker-movement-to",
+      "title": "Picker \u00b7 move to fund or outside",
+      "path": "01-home/40-picker-movement-to.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "01-overview",
+      "title": "Monthly plan \u00b7 full overview",
+      "path": "02-monthly-plan/01-overview.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3816
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "02-automatic-payment-details",
+      "title": "Recurring expenses \u00b7 automatic payment details",
+      "path": "02-monthly-plan/02-automatic-payment-details.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 1706
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "03-add-recurring-expense",
+      "title": "Recurring expenses \u00b7 new schedule",
+      "path": "02-monthly-plan/03-add-recurring-expense.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2516
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "04-recurring-end-date-and-custom-category",
+      "title": "Recurring expenses \u00b7 custom category and final date",
+      "path": "02-monthly-plan/04-recurring-end-date-and-custom-category.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2866
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "05-recurring-manage-menu",
+      "title": "Recurring expenses \u00b7 Manage menu",
+      "path": "02-monthly-plan/05-recurring-manage-menu.png",
+      "kind": "menu",
+      "pixelWidth": 360,
+      "pixelHeight": 332
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "06-edit-recurring-expense",
+      "title": "Recurring expenses \u00b7 edit schedule",
+      "path": "02-monthly-plan/06-edit-recurring-expense.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 1536
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "07-edit-all-months",
+      "title": "Recurring expenses \u00b7 correct all months",
+      "path": "02-monthly-plan/07-edit-all-months.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 1536
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "08-other-schedules-and-history",
+      "title": "Recurring expenses \u00b7 other schedules and history",
+      "path": "02-monthly-plan/08-other-schedules-and-history.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 324
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "09-fixed-funding-rule",
+      "title": "Funding rule \u00b7 recurring costs and fixed savings",
+      "path": "02-monthly-plan/09-fixed-funding-rule.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 274
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "10-fixed-savings",
+      "title": "Monthly plan \u00b7 fixed savings",
+      "path": "02-monthly-plan/10-fixed-savings.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 346
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "11-income-percentage-rule",
+      "title": "Funding rule \u00b7 income percentages",
+      "path": "02-monthly-plan/11-income-percentage-rule.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 794
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "12-monthly-contributions",
+      "title": "Monthly plan \u00b7 contribution summary",
+      "path": "02-monthly-plan/12-monthly-contributions.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 836
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "13-archive-confirmation",
+      "title": "Recurring expenses \u00b7 archive confirmation",
+      "path": "02-monthly-plan/13-archive-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 548
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "14-picker-category",
+      "title": "Picker \u00b7 recurring category",
+      "path": "02-monthly-plan/14-picker-category.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 1044
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "15-picker-duration",
+      "title": "Picker \u00b7 payment duration",
+      "path": "02-monthly-plan/15-picker-duration.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "16-picker-edit-scope",
+      "title": "Picker \u00b7 recurring edit scope",
+      "path": "02-monthly-plan/16-picker-edit-scope.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "02-monthly-plan",
+      "name": "17-picker-contribution-method",
+      "title": "Picker \u00b7 contribution method",
+      "path": "02-monthly-plan/17-picker-contribution-method.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "03-charts",
+      "name": "01-expenses-bars",
+      "title": "Charts \u00b7 expense bars",
+      "path": "03-charts/01-expenses-bars.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2080
+    },
+    {
+      "folder": "03-charts",
+      "name": "02-expenses-line",
+      "title": "Charts \u00b7 expense line",
+      "path": "03-charts/02-expenses-line.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2080
+    },
+    {
+      "folder": "03-charts",
+      "name": "03-operating-funds",
+      "title": "Charts \u00b7 operating balance and targets",
+      "path": "03-charts/03-operating-funds.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2244
+    },
+    {
+      "folder": "03-charts",
+      "name": "04-savings-funds",
+      "title": "Charts \u00b7 savings balance and targets",
+      "path": "03-charts/04-savings-funds.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2244
+    },
+    {
+      "folder": "03-charts",
+      "name": "05-advanced-options",
+      "title": "Charts \u00b7 date range, category, grid and scale",
+      "path": "03-charts/05-advanced-options.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2980
+    },
+    {
+      "folder": "03-charts",
+      "name": "06-values-table",
+      "title": "Charts \u00b7 underlying values",
+      "path": "03-charts/06-values-table.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 4808
+    },
+    {
+      "folder": "03-charts",
+      "name": "07-invalid-date-range",
+      "title": "Charts \u00b7 invalid date range",
+      "path": "03-charts/07-invalid-date-range.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3260
+    },
+    {
+      "folder": "03-charts",
+      "name": "08-picker-series",
+      "title": "Picker \u00b7 chart series",
+      "path": "03-charts/08-picker-series.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "03-charts",
+      "name": "09-picker-category",
+      "title": "Picker \u00b7 chart expense category",
+      "path": "03-charts/09-picker-category.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 1288
+    },
+    {
+      "folder": "04-invest",
+      "name": "01-overview",
+      "title": "Invest \u00b7 full overview",
+      "path": "04-invest/01-overview.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3464
+    },
+    {
+      "folder": "04-invest",
+      "name": "02-net-annual-income",
+      "title": "Invest \u00b7 net annual income",
+      "path": "04-invest/02-net-annual-income.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 836
+    },
+    {
+      "folder": "04-invest",
+      "name": "03-home-affordability",
+      "title": "Invest \u00b7 home affordability results",
+      "path": "04-invest/03-home-affordability.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 1986
+    },
+    {
+      "folder": "04-invest",
+      "name": "04-edit-assumptions",
+      "title": "Invest \u00b7 loan, rates and purchase assumptions",
+      "path": "04-invest/04-edit-assumptions.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3606
+    },
+    {
+      "folder": "04-invest",
+      "name": "05-calculation-details",
+      "title": "Invest \u00b7 calculation details",
+      "path": "04-invest/05-calculation-details.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2556
+    },
+    {
+      "folder": "05-travel",
+      "name": "01-overview",
+      "title": "Travel \u00b7 full overview",
+      "path": "05-travel/01-overview.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 3034
+    },
+    {
+      "folder": "05-travel",
+      "name": "02-trip-card",
+      "title": "Travel \u00b7 planned trip card",
+      "path": "05-travel/02-trip-card.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 690
+    },
+    {
+      "folder": "05-travel",
+      "name": "03-trip-budget-details",
+      "title": "Travel \u00b7 trip budget details",
+      "path": "05-travel/03-trip-budget-details.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 1624
+    },
+    {
+      "folder": "05-travel",
+      "name": "04-set-aside-savings",
+      "title": "Travel \u00b7 set aside savings",
+      "path": "05-travel/04-set-aside-savings.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 634
+    },
+    {
+      "folder": "05-travel",
+      "name": "05-new-trip",
+      "title": "Travel \u00b7 new trip and round-trip pricing",
+      "path": "05-travel/05-new-trip.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2834
+    },
+    {
+      "folder": "05-travel",
+      "name": "06-separate-flights",
+      "title": "Travel \u00b7 separate outbound and return flights",
+      "path": "05-travel/06-separate-flights.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2874
+    },
+    {
+      "folder": "05-travel",
+      "name": "07-trip-field-details",
+      "title": "Travel \u00b7 field explanations and shared costs",
+      "path": "05-travel/07-trip-field-details.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 4244
+    },
+    {
+      "folder": "05-travel",
+      "name": "08-destination-picture",
+      "title": "Travel \u00b7 destination picture controls",
+      "path": "05-travel/08-destination-picture.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3128
+    },
+    {
+      "folder": "05-travel",
+      "name": "09-solo-traveler",
+      "title": "Travel \u00b7 solo traveler",
+      "path": "05-travel/09-solo-traveler.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3128
+    },
+    {
+      "folder": "05-travel",
+      "name": "10-edit-trip",
+      "title": "Travel \u00b7 edit an existing trip",
+      "path": "05-travel/10-edit-trip.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 2742
+    },
+    {
+      "folder": "05-travel",
+      "name": "11-archived-trips",
+      "title": "Travel \u00b7 archived trips",
+      "path": "05-travel/11-archived-trips.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 328
+    },
+    {
+      "folder": "05-travel",
+      "name": "12-history-trip-counts",
+      "title": "Travel history \u00b7 total and completed trip counts",
+      "path": "05-travel/12-history-trip-counts.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1076
+    },
+    {
+      "folder": "05-travel",
+      "name": "13-history-money-spent",
+      "title": "Travel history \u00b7 money spent",
+      "path": "05-travel/13-history-money-spent.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1076
+    },
+    {
+      "folder": "05-travel",
+      "name": "14-history-explanation",
+      "title": "Travel history \u00b7 explanation",
+      "path": "05-travel/14-history-explanation.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 1612
+    },
+    {
+      "folder": "05-travel",
+      "name": "15-archive-trip-confirmation",
+      "title": "Travel \u00b7 archive confirmation",
+      "path": "05-travel/15-archive-trip-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 500
+    },
+    {
+      "folder": "05-travel",
+      "name": "16-picker-hotel-price",
+      "title": "Picker \u00b7 hotel price covers",
+      "path": "05-travel/16-picker-hotel-price.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "05-travel",
+      "name": "17-picker-other-costs",
+      "title": "Picker \u00b7 other expenses cover",
+      "path": "05-travel/17-picker-other-costs.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "05-travel",
+      "name": "18-picker-contingency",
+      "title": "Picker \u00b7 travel contingency method",
+      "path": "05-travel/18-picker-contingency.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "05-travel",
+      "name": "19-picker-history-measure",
+      "title": "Picker \u00b7 travel history measure",
+      "path": "05-travel/19-picker-history-measure.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 464
+    },
+    {
+      "folder": "06-settings",
+      "name": "01-household",
+      "title": "Settings \u00b7 Household",
+      "path": "06-settings/01-household.png",
+      "kind": "section",
+      "pixelWidth": 780,
+      "pixelHeight": 2606
+    },
+    {
+      "folder": "06-settings",
+      "name": "02-remove-test-activity",
+      "title": "Settings \u00b7 remove test activity",
+      "path": "06-settings/02-remove-test-activity.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 676
+    },
+    {
+      "folder": "06-settings",
+      "name": "03-start-fresh",
+      "title": "Settings \u00b7 start fresh",
+      "path": "06-settings/03-start-fresh.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 930
+    },
+    {
+      "folder": "06-settings",
+      "name": "04-fresh-start-backups",
+      "title": "Settings \u00b7 saved fresh-start backups",
+      "path": "06-settings/04-fresh-start-backups.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 1106
+    },
+    {
+      "folder": "06-settings",
+      "name": "05-earlier-manual-targets",
+      "title": "Settings \u00b7 preserved manual targets",
+      "path": "06-settings/05-earlier-manual-targets.png",
+      "kind": "section",
+      "pixelWidth": 640,
+      "pixelHeight": 318
+    },
+    {
+      "folder": "06-settings",
+      "name": "06-appearance",
+      "title": "Settings \u00b7 Appearance",
+      "path": "06-settings/06-appearance.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3016
+    },
+    {
+      "folder": "06-settings",
+      "name": "07-custom-palette",
+      "title": "Settings \u00b7 custom palette",
+      "path": "06-settings/07-custom-palette.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3598
+    },
+    {
+      "folder": "06-settings",
+      "name": "08-custom-bar-colors",
+      "title": "Settings \u00b7 custom operating and savings colors",
+      "path": "06-settings/08-custom-bar-colors.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 4058
+    },
+    {
+      "folder": "06-settings",
+      "name": "09-custom-chart-colors",
+      "title": "Settings \u00b7 custom category chart colors",
+      "path": "06-settings/09-custom-chart-colors.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 4134
+    },
+    {
+      "folder": "06-settings",
+      "name": "10-light-theme",
+      "title": "Settings \u00b7 light theme example",
+      "path": "06-settings/10-light-theme.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 3016
+    },
+    {
+      "folder": "06-settings",
+      "name": "11-sync-disconnected",
+      "title": "Settings \u00b7 Sync and backups, disconnected",
+      "path": "06-settings/11-sync-disconnected.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 832
+    },
+    {
+      "folder": "06-settings",
+      "name": "12-sync-connected",
+      "title": "Settings \u00b7 connected sync controls (simulated)",
+      "path": "06-settings/12-sync-connected.png",
+      "kind": "section",
+      "pixelWidth": 716,
+      "pixelHeight": 752
+    },
+    {
+      "folder": "06-settings",
+      "name": "13-recover-confirmation",
+      "title": "Settings \u00b7 recover from GitHub confirmation",
+      "path": "06-settings/13-recover-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 548
+    },
+    {
+      "folder": "06-settings",
+      "name": "14-fresh-start-confirmation",
+      "title": "Settings \u00b7 fresh start confirmation",
+      "path": "06-settings/14-fresh-start-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 690
+    },
+    {
+      "folder": "06-settings",
+      "name": "15-picker-identity",
+      "title": "Picker \u00b7 device identity",
+      "path": "06-settings/15-picker-identity.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "06-settings",
+      "name": "16-picker-theme",
+      "title": "Picker \u00b7 light, dark or device theme",
+      "path": "06-settings/16-picker-theme.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 580
+    },
+    {
+      "folder": "06-settings",
+      "name": "17-picker-bar-effect",
+      "title": "Picker \u00b7 progress bar effect",
+      "path": "06-settings/17-picker-bar-effect.png",
+      "kind": "picker",
+      "pixelWidth": 780,
+      "pixelHeight": 812
+    },
+    {
+      "folder": "07-shared",
+      "name": "01-discard-changes",
+      "title": "Shared \u00b7 discard unfinished work",
+      "path": "07-shared/01-discard-changes.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 452
+    },
+    {
+      "folder": "07-shared",
+      "name": "02-delete-recurring-confirmation",
+      "title": "Shared \u00b7 destructive delete confirmation",
+      "path": "07-shared/02-delete-recurring-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 596
+    },
+    {
+      "folder": "07-shared",
+      "name": "03-delete-test-activity-confirmation",
+      "title": "Shared \u00b7 remove test data confirmation",
+      "path": "07-shared/03-delete-test-activity-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 690
+    },
+    {
+      "folder": "07-shared",
+      "name": "04-retract-funding-confirmation",
+      "title": "Shared \u00b7 retract a transfer confirmation",
+      "path": "07-shared/04-retract-funding-confirmation.png",
+      "kind": "dialog",
+      "pixelWidth": 780,
+      "pixelHeight": 500
+    }
+  ],
+  "errors": [],
+  "exportNotes": [
+    "Current application UI with fictional data, not proposed redesigns or user-approved designs.",
+    "Phone layout at 390 CSS pixels; PNGs exported at 2x resolution.",
+    "Scrollable sheets are extended to show every field and action. Whole-page navigation is placed after the content for export.",
+    "Repeated transaction and contribution examples are limited to five and four rows. Figures remain illustrative.",
+    "GitHub connection screens use simulated responses in an isolated browser.",
+    "Native operating-system keyboards, calendar popups and color choosers are outside the app screenshot set."
+  ]
+}
